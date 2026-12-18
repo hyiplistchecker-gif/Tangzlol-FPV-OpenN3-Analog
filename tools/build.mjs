@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "web", "src");
 export const PAGES = [
   { id: "home", dir: "", title: "home.title" },
-  { id: "app", dir: "app/", title: "app.title" },
+  { id: "app", dir: "app/", title: "inst.title" },
   { id: "guide", dir: "guide/", title: "guide.title" },
   { id: "goggles", dir: "goggles/", title: "goggles.title" },
   { id: "about", dir: "about/", title: "about.title" },

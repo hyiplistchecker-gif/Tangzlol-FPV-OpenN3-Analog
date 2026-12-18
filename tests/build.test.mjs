@@ -131,6 +131,21 @@ test("app page hands install off to the original app (guide only, no file check,
       ? /in <b>English<\/b>/.test(sec) && sec.includes("not on the goggles yet")
       : /เป็น<b>ภาษาอังกฤษ<\/b>/.test(sec) && sec.includes("ยังไม่ได้ติดตั้งบนแว่น"), `${rel}: install section says the goggles menu stays English`);
   }
+});
+
+test("install steps (Owner 2026-12-18): download link, Zadig with Interface 4 only, eight numbered steps", () => {
+  for (const rel of ["app/index.html", "en/app/index.html"]) {
+    const h = site(prodDir, rel);
+    const i = h.indexOf('id="install-howto"'), sec = h.slice(i, h.indexOf("</section>", i));
+    assert.ok(sec.includes('href="https://github.com/nitinbngowda/OpenN3Display/releases/download/v0.4.2/OpenN3Display-Portable-Windows-x64.zip"'), `${rel}: direct download`);
+    for (let n = 1; n <= 8; n++) assert.ok(sec.includes(`id="step-${n}"`) && sec.includes(`href="#step-${n}"`), `${rel}: step ${n} and its link`);
+    const z = sec.slice(sec.indexOf('id="step-5"'), sec.indexOf('id="step-6"'));
+    for (const s of ["Zadig", "List All Devices", "BULK Interface (Interface 4)", "<code>2CA3</code> <code>0020</code> <code>04</code>", "WinUSB", "Install Driver", "Interface 0", "Interface 8"])
+      assert.ok(z.includes(s), `${rel}: Zadig step names ${s}`);
+  }
+});
+
+test("app page ships no install script", () => {
   const stat = path.join(prodDir, "OpenN3TangzlolFPV", "static");
   const dir = path.join(stat, fs.readdirSync(stat)[0]);
   assert.ok(!fs.existsSync(path.join(dir, "handoff.js")), "handoff.js is not shipped");
