@@ -13,7 +13,7 @@
 | OpenDJI, AnalG3N, djAI, OpenGoggles, analog-n3, E420Z, TinkerGlass, toolya | ตามแต่ละโครงการ (ดู notices ของต้นฉบับ) | ไม่ได้ใช้โค้ดหรือ binary ใด ๆ | เครดิตในหน้า About | — |
 
 ## ประเด็นที่ Owner ต้องตัดสินใจ
-1. **Push repo สาธารณะ**: GPL ข้อ 6 ทำได้ทั้งการวาง source ไว้คู่กับเว็บ (ทำแล้ว) หรือ repo สาธารณะ — การ push ต้องได้รับอนุญาต
+1. ~~Push repo สาธารณะ~~ — Owner อนุมัติ 2026-12-18: https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog (source ยังอยู่คู่กับเว็บด้วย)
 2. **ข้อยกเว้น GPL ข้อ 7 สำหรับ `n3_thai.h`** (ก่อน M5): ต้นฉบับให้สิทธิ์เพิ่มเติมให้ link กับไลบรารีปิดของ DJI
    (`dji_glasses`, `libduml_hal.so`, `libew_gls.so`) ในไฟล์ของตัวเอง ถ้าจะ compile `n3_thai.h` เข้า `n3_analog_disp`
    ไฟล์ของเราควรมีข้อความสิทธิ์เพิ่มเติมเดียวกัน ไม่เช่นนั้นการแจก binary ที่รวมกันอาจขัด GPL — ต้องให้ Owner (ผู้ถือลิขสิทธิ์) ตัดสิน

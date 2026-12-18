@@ -17,8 +17,10 @@
 - ติดตั้ง Analog ยังต้องใช้โปรแกรม Windows ของ OpenN3Display
 - ภาษาไทยบนแว่นยังไม่มีบนแว่นจริง
 
+## Owner ตัดสินแล้ว (2026-12-18)
+- ใช้คำว่า "Analog"; ฟอนต์บนแว่น Noto Sans Thai Regular
+- สร้าง repo สาธารณะ https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog (branch `main`)
+
 ## รอ Owner ตัดสิน
-1. push repo สาธารณะ (source อยู่ในเว็บแล้วตาม GPL)
-2. "Analog" หรือ "อนาล็อก"; Noto Sans Thai Regular หรือ Bold บนแว่น
-3. ข้อยกเว้น GPL ข้อ 7 ให้ `n3_thai.h` (ก่อน M5)
-4. อนุมัติ HARDWARE_UAT U-01…U-05 (ไม่เปลี่ยนแปลงแว่น)
+1. ข้อยกเว้น GPL ข้อ 7 ให้ `n3_thai.h` (ก่อน M5)
+2. อนุมัติ HARDWARE_UAT U-01…U-05 (ไม่เปลี่ยนแปลงแว่น)
