@@ -38,12 +38,35 @@
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label"><span id="bar-fill"></span></div>
       <p id="progress-label" class="small"></p>
     </div>
-    <div class="note">
-      <h3>{{t:dash.upstream}}</h3>
-      <p>{{t:dash.upstream_text}}</p>
-    </div>
+    <p class="note-row"><a class="btn primary" href="#install-howto">{{t:dash.to_install}}</a></p>
   </section>
 </div>
+
+<section class="card" id="install-howto" aria-labelledby="install-title">
+  <h2 id="install-title">{{t:install.title}}</h2>
+  <p>{{t:install.lead}}</p>
+  <ol class="steps big-steps">
+    <li>{{t:install.step1}}</li>
+    <li>
+      <p>{{t:install.step2}}</p>
+      <div class="verify">
+        <label class="file-label">{{t:install.verify.pick}}
+          <input type="file" id="pkg-file" accept=".zip">
+        </label>
+        <pre id="pkg-hash" class="hash" hidden></pre>
+        <label class="expect-label">{{t:install.verify.expect}}
+          <input type="text" id="pkg-expected" autocomplete="off" spellcheck="false" placeholder="sha256…">
+        </label>
+        <div id="pkg-match" class="msg" role="status" aria-live="polite" hidden></div>
+        <p class="small">{{t:install.verify.note}}</p>
+      </div>
+    </li>
+    <li>{{t:install.step3}}</li>
+    <li>{{t:install.step4}}</li>
+  </ol>
+  <div class="msg warn">{{t:install.warn}}</div>
+  <p class="small">{{t:install.links}}</p>
+</section>
 
 <section class="card" aria-labelledby="log-title">
   <details id="log-box">
@@ -53,4 +76,5 @@
   </details>
 </section>
 <script type="module" src="{{static}}app.js"></script>
+<script type="module" src="{{static}}handoff.js"></script>
 {{>foot}}

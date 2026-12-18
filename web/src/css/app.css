@@ -162,3 +162,13 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   .facts dd { margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* install hand-off */
+.note-row { margin: 14px 0 0; }
+.big-steps li { margin: 10px 0; }
+.verify { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+.verify .file-label, .verify .expect-label { display: block; font-weight: 600; margin: 10px 0 4px; }
+.verify .file-label:first-child { margin-top: 0; }
+.verify input[type="file"] { display: block; font: inherit; margin-top: 4px; max-width: 100%; }
+.verify input[type="text"] { display: block; width: 100%; box-sizing: border-box; font-family: var(--f-mono); font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.hash { font-family: var(--f-mono); font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0 0; }

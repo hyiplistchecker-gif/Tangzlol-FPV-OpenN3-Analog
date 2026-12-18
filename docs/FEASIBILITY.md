@@ -11,15 +11,17 @@ static site ไม่มี dependency, deploy เป็น Worker แยกใ�
 
 ## F-3 อ่าน Firmware / แบตเตอรี่ / สถานะ Mod และติดตั้ง/อัปเดต/ซ่อม/ถอน/สำรอง จากเบราว์เซอร์ — **ทำไม่ได้ภายใต้ข้อห้ามของโครงการ** (CONFIRMED จากโค้ดต้นฉบับ)
 OpenN3Display v0.4.2 เข้าถึงแว่น N3 ผ่านช่องทางที่มาจากงานวิจัย root ของ OpenDJI:
-- DUML ผ่าน USB interface MI_04 และ `run_in_dji_services(...)` (`src/openn3display/analog.py`) เพื่อสั่งคำสั่งในบริการของ DJI
-- ADB root ระหว่าง session และ **Persistent Root** ที่ `/cache/upgrade_test/` (ต้นฉบับมีขั้นตอน "Removing Persistent Root")
+- การติดตั้ง **bootstrap ด้วย RCE ของ OpenDJI**: `run_in_dji_services(...)` (`src/openn3display/device.py`) โหลด `tools/root/vendor_push.py`
+  แล้วเรียก `vp.rce_cmd(...)` ส่ง DUML ผ่าน USB interface MI_04 เพื่อรันคำสั่ง shell เป็น root ใน `dji_services` (โค้ด `rce_cmd` ไม่ได้อยู่ใน OpenN3Display — ต้องมี checkout ของ OpenDJI แยก)
+- แม้แต่ ADB root (`enable_adb_session`) ก็ต้องใช้ RCE ตัวนี้เปิดก่อน แล้วตั้ง **Persistent Root** ที่ `/cache/upgrade_test/`
 - เขียนไฟล์ลง `/vendor/` (`mod_pc_display_exp.so`), `/cache/upgrade_test`, `/data/local/tmp`
 
 การทำซ้ำสิ่งเหล่านี้ในเว็บคือการสร้างกลไก root / ใช้ช่องโหว่เพื่อยกระดับสิทธิ์ / หลบระบบตรวจสอบของ Firmware ซึ่งข้อกำหนดโครงการห้ามไว้
 จึง **ไม่ทำ** และไม่หาทางอ้อม ผลในเว็บ:
 - ข้อมูล Firmware, แบตเตอรี่, สถานะ Analog แสดง "ไม่สามารถตรวจสอบได้" เสมอ
-- ปุ่ม ติดตั้ง Analog / อัปเดต / ตรวจสอบและซ่อมแซม / ถอนการติดตั้ง / สำรองข้อมูล กดไม่ได้ พร้อมเหตุผล "ยังไม่มีระบบรองรับในเว็บ"
-- ผู้ใช้ที่ต้องการติดตั้งให้ใช้โปรแกรม OpenN3Display ของต้นฉบับ (เว็บลิงก์ไปที่ release ของต้นฉบับ)
+- ปุ่ม ติดตั้ง Analog / อัปเดต / ตรวจสอบและซ่อมแซม / ถอนการติดตั้ง / สำรองข้อมูล กดไม่ได้ พร้อมเหตุผล และชี้ไปที่ส่วน hand-off ด้านล่าง
+- **hand-off (Owner directive 2026-12-18)**: หน้าแอปมีส่วน `#install-howto` พาผู้ใช้ไปติดตั้งด้วยโปรแกรม OpenN3Display ต้นฉบับ (ที่ bundle `opendji/` DUML helper มาครบ)
+  — ดาวน์โหลด → **ตรวจ SHA-256 ของ ZIP ในเบราว์เซอร์** (`handoff.js`, ไม่ส่งไฟล์ออก ไม่แตะอุปกรณ์) → เปิดโปรแกรม → โปรแกรมทำขั้น root/ติดตั้งเอง เว็บไม่เขียนโค้ด privileged
 - โครงสร้าง (`status.js` `BACKENDS`, `oplock.js`, `integrity.js`, preflight ใน `compat.js`) เตรียมไว้แล้ว ถ้าอนาคตมีช่องทางที่ DJI
   อนุญาตหรือ Owner อนุมัติขอบเขตใหม่ จะเปิดได้ทีละปุ่มหลังมีหลักฐาน HARDWARE VERIFIED
 

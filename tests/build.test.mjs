@@ -113,3 +113,21 @@ test("guide links to the original's setup and safety documents", () => {
 test("a production build refuses an uncommitted tree when it must make the source archive", { skip: prod.dirty ? false : "tree is clean" }, () => {
   assert.throws(() => build({ out: tmp("x") }), /clean, committed tree/);
 });
+
+test("app page hands install off to the original app with a local SHA-256 check", () => {
+  for (const rel of ["app/index.html", "en/app/index.html"]) {
+    const h = site(prodDir, rel);
+    assert.ok(h.includes('id="install-howto"'), `${rel}: hand-off section`);
+    assert.ok(h.includes('id="pkg-file"') && h.includes('id="pkg-expected"'), `${rel}: verifier inputs`);
+    assert.ok(h.includes("https://github.com/nitinbngowda/OpenN3Display/releases"), `${rel}: releases link`);
+    assert.ok(/<script[^>]+handoff\.js"><\/script>/.test(h), `${rel}: loads handoff.js`);
+    // no write path: the web never claims to install, only the original app does
+    assert.ok(!/navigator\.usb|requestDevice|run_in_dji_services|persistent/i.test(h), `${rel}: no device write`);
+  }
+  // the verifier computes locally and uploads nothing
+  const stat = path.join(prodDir, "OpenN3TangzlolFPV", "static");
+  const dir = path.join(stat, fs.readdirSync(stat)[0]);
+  const hf = fs.readFileSync(path.join(dir, "handoff.js"), "utf8");
+  assert.ok(hf.includes('crypto.subtle.digest("SHA-256"'), "handoff hashes locally");
+  assert.ok(!/fetch\(|XMLHttpRequest|navigator\.usb/.test(hf), "handoff makes no request and touches no device");
+});
