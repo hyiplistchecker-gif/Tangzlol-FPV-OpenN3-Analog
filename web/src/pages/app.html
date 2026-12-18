@@ -21,34 +21,34 @@
   </div>
 
   <div class="card step" id="step-1">
-    <h2><span class="num">1</span>{{t:inst.s1.h}}</h2>
-    <ul class="check-list"><li>{{t:inst.s1.li1}}</li><li>{{t:inst.s1.li2}}</li><li>{{t:inst.s1.li3}}</li><li>{{t:inst.s1.li4}}</li></ul>
+    <h2 id="step-1-h"><span class="num">1</span> {{t:inst.s1.h}}</h2>
+    <ul class="check-list"><li>{{t:inst.s1.li1}}</li><li>{{t:inst.s1.li2}}</li><li>{{t:inst.s1.li3}}</li><li>{{t:inst.s1.li4}}</li><li>{{t:inst.s1.li5}}</li></ul>
     <div class="msg warn">{{t:inst.s1.warn}}</div>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-1-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-2">
-    <h2><span class="num">2</span>{{t:inst.s2.h}}</h2>
+    <h2 id="step-2-h"><span class="num">2</span> {{t:inst.s2.h}}</h2>
     <p>{{t:inst.s2.p}}</p>
     <p class="cta-row"><a class="btn primary big" href="https://github.com/nitinbngowda/OpenN3Display/releases/download/v0.4.2/OpenN3Display-Portable-Windows-x64.zip" rel="noopener">⬇ {{t:inst.s2.btn}}</a></p>
     <p class="small">{{t:inst.s2.small}}</p>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-2-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-3">
-    <h2><span class="num">3</span>{{t:inst.s3.h}}</h2>
+    <h2 id="step-3-h"><span class="num">3</span> {{t:inst.s3.h}}</h2>
     <ol class="sub"><li>{{t:inst.s3.li1}}</li><li>{{t:inst.s3.li2}}</li><li>{{t:inst.s3.li3}}</li><li>{{t:inst.s3.li4}}</li></ol>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-3-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-4">
-    <h2><span class="num">4</span>{{t:inst.s4.h}}</h2>
+    <h2 id="step-4-h"><span class="num">4</span> {{t:inst.s4.h}}</h2>
     <ol class="sub"><li>{{t:inst.s4.li1}}</li><li>{{t:inst.s4.li2}}</li><li>{{t:inst.s4.li3}}</li></ol>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-4-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step key-step" id="step-5">
-    <h2><span class="num">5</span>{{t:inst.s5.h}}</h2>
+    <h2 id="step-5-h"><span class="num">5</span> {{t:inst.s5.h}}</h2>
     <p class="key">{{t:inst.s5.lead}}</p>
     <div class="zadig-wrap">
       <ol class="sub">
@@ -62,8 +62,7 @@
       <figure class="zadig" aria-describedby="zadig-cap">
         <div class="zw" aria-hidden="true">
           <div class="zw-title">Zadig</div>
-          <div class="zw-menu"><span>Device</span><span class="hl">Options <i>2</i></span><span>Help</span></div>
-          <div class="zw-drop"><span class="opt">☑ List All Devices</span></div>
+          <div class="zw-menu"><span>Device</span><span class="zw-opts"><span class="hl">Options <i>2</i></span><span class="zw-drop">☑ List All Devices</span></span><span>Help</span></div>
           <div class="zw-row zw-dev hl"><span>BULK Interface (Interface 4)</span><span class="caret">▾</span><i>3</i></div>
           <div class="zw-row zw-mid">
             <span class="lbl">Driver</span><span class="box dim">…</span><span class="arrow">➜</span><span class="box hl">WinUSB <i>5</i></span>
@@ -78,28 +77,28 @@
     </div>
     <div class="msg bad">{{t:inst.s5.warn}}</div>
     <p class="small">{{t:inst.s5.tip}}</p>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-5-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-6">
-    <h2><span class="num">6</span>{{t:inst.s6.h}}</h2>
+    <h2 id="step-6-h"><span class="num">6</span> {{t:inst.s6.h}}</h2>
     <ol class="sub"><li>{{t:inst.s6.li1}}</li><li>{{t:inst.s6.li2}}</li><li>{{t:inst.s6.li3}}</li></ol>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-6-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-7">
-    <h2><span class="num">7</span>{{t:inst.s7.h}}</h2>
+    <h2 id="step-7-h"><span class="num">7</span> {{t:inst.s7.h}}</h2>
     <ol class="sub"><li>{{t:inst.s7.li1}}</li><li>{{t:inst.s7.li2}}</li><li>{{t:inst.s7.li3}}</li></ol>
     <div class="msg warn">{{t:inst.s7.warn}}</div>
     <p class="note">{{t:inst.s7.note}}</p>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-7-h"> {{t:inst.done}}</label>
   </div>
 
   <div class="card step" id="step-8">
-    <h2><span class="num">8</span>{{t:inst.s8.h}}</h2>
+    <h2 id="step-8-h"><span class="num">8</span> {{t:inst.s8.h}}</h2>
     <ol class="sub"><li>{{t:inst.s8.li1}}</li><li>{{t:inst.s8.li2}}</li><li>{{t:inst.s8.li3}}</li></ol>
     <p class="small">{{t:install.links}}</p>
-    <label class="done"><input type="checkbox"> {{t:inst.done}}</label>
+    <label class="done"><input type="checkbox" aria-describedby="step-8-h"> {{t:inst.done}}</label>
   </div>
 </section>
 

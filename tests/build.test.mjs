@@ -142,6 +142,13 @@ test("install steps (Owner 2026-12-18): download link, Zadig with Interface 4 on
     const z = sec.slice(sec.indexOf('id="step-5"'), sec.indexOf('id="step-6"'));
     for (const s of ["Zadig", "List All Devices", "BULK Interface (Interface 4)", "<code>2CA3</code> <code>0020</code> <code>04</code>", "WinUSB", "Install Driver", "Interface 0", "Interface 8"])
       assert.ok(z.includes(s), `${rel}: Zadig step names ${s}`);
+    // the drawing is hidden from screen readers and captioned as not a screenshot; its menu hangs off Options
+    assert.ok(/class="zw" aria-hidden="true"/.test(z) && /zw-opts"><span class="hl">Options <i>2<\/i><\/span><span class="zw-drop">/.test(z), `${rel}: Zadig drawing`);
+    assert.ok(z.includes(rel.startsWith("en/") ? "not a real screenshot" : "ไม่ใช่ภาพหน้าจอจริง"), `${rel}: drawing caption`);
+    for (const s of ["Replace Driver"]) assert.ok(z.includes(s), `${rel}: ${s}`);
+    assert.ok(sec.includes("<b>Repair now</b>") && sec.includes("Uninstall everything"), `${rel}: upstream button names`);
+    // each "done" checkbox is tied to its step heading
+    for (let n = 1; n <= 8; n++) assert.ok(sec.includes(`id="step-${n}-h"`) && sec.includes(`aria-describedby="step-${n}-h"`), `${rel}: step ${n} checkbox label`);
   }
 });
 

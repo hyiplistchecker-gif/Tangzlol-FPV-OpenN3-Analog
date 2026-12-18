@@ -8,6 +8,10 @@
   ห้ามแตะ Interface 0 (RNDIS) / Interface 8 (ADB); มี**ภาพจำลองหน้าต่าง Zadig วาดด้วย HTML/CSS** (ไม่ใช่ภาพหน้าจอจริง ระบุไว้ใต้ภาพ) ตัวเลขในภาพตรงกับข้อในขั้น
 - ส่วนตรวจการเชื่อมต่อ WebUSB ย้ายลงไปใต้ขั้นตอน และบอกว่าไม่บังคับ; เมนู "เว็บแอป" → "ขั้นตอนติดตั้ง"; ปุ่มหน้าแรก "เริ่มติดตั้งทีละขั้น"; หน้าคู่มือข้อ 4 มีขั้น Zadig และลิงก์ไปหน้าขั้นตอน
 - i18n: ลบ `install.title/lead/step1-3/warn` เพิ่ม `inst.*`; ชื่อหน้า app ใช้ `inst.title`
+- แก้ตาม Antigravity r12 (CONDITIONAL, 1 MAJOR): ภาพจำลอง Zadig — เมนู List All Devices ห้อยใต้ Options (เดิมไปอยู่ใต้ Device), เลข 3 ไม่โดนตัดและไม่ทับลูกศร ▾, สีกล่องจาง #595959;
+  MINOR: ปุ่ม Repair now (เดิม Repair), ขั้น 7 รีสตาร์ตโดยเสียบสายค้างไว้, ขั้น 8 "Loading menu" ราว 24 วินาที / กด Back ค้าง 1.2 วินาที / ยืนยัน Uninstall everything,
+  ช่อง "ทำขั้นนี้แล้ว" ผูกกับหัวขั้นด้วย aria-describedby, `why.no_backend` บอก "ด้านบน" และไม่อ้างว่าเว็บอ่านข้อมูลนี้, แถว Backup ไม่แสดงเมื่อไม่ได้อ่านจริง,
+  `msg.multiple` บอกให้ถอดให้เหลือเครื่องเดียว; NOTE: การ์ด SD (ไม่บังคับ), กรณีโปรแกรมขึ้น Turn off OTG Wired Connection, Couldn't read the goggles → Try again
 - เทสต์: ลิงก์ดาวน์โหลดตรง, ครบ 8 ขั้นพร้อมลิงก์สารบัญ, ขั้น Zadig ต้องมี List All Devices / BULK Interface (Interface 4) / 2CA3 0020 04 / WinUSB / Install Driver / Interface 0 / Interface 8
 
 ## 0.1.0-dev (เว็บช่วยแนะนำการติดตั้ง ไม่ใช่เว็บติดตั้ง) — 2026-12-18
