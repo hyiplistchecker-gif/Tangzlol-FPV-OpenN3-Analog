@@ -137,8 +137,9 @@
   "install.verify.note": "ค่าที่นำมาเทียบต้องมาจากหน้า Releases ของ OpenN3Display เอง เว็บนี้คำนวณ SHA-256 ในเบราว์เซอร์เท่านั้น ไม่ได้รับรองไฟล์แทนต้นฉบับ",
   "install.verify.working": "กำลังคำนวณ SHA-256…",
   "install.verify.error": "อ่านไฟล์ไม่สำเร็จ",
-  "install.verify.match": "ตรงกับค่าที่วาง ไฟล์ถูกต้อง",
+  "install.verify.match": "ตรงกับค่าที่วาง — ไฟล์ไม่เสียหาย",
   "install.verify.nomatch": "ไม่ตรง อย่าใช้ไฟล์นี้ ดาวน์โหลดใหม่จากแหล่งทางการ",
+  "install.verify.badformat": "รูปแบบ SHA-256 ไม่ถูกต้อง — ต้องเป็นเลขฐานสิบหก 64 ตัว",
   "install.warn": "ติดตั้งเฉพาะกับ Firmware 01.00.0900 สำรองข้อมูลก่อนทุกครั้ง เสียบแว่นครั้งละเครื่อง การแก้ไขแว่นมีความเสี่ยงต่อความเสียหายถาวร ทำตาม Safety &amp; Recovery ของต้นฉบับ และทำเองรับผิดชอบเอง",
   "install.links": "คู่มือ: <a href=\"https://github.com/nitinbngowda/OpenN3Display/blob/main/docs/SETUP.md\">วิธีติดตั้งของต้นฉบับ</a> · <a href=\"https://github.com/nitinbngowda/OpenN3Display/blob/main/docs/SAFETY.md\">Safety &amp; Recovery</a> · <a href=\"https://github.com/nitinbngowda/OpenN3Display/releases\">Releases</a>",
 

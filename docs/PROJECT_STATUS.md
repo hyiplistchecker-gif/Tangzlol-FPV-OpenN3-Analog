@@ -5,7 +5,7 @@
 | Milestone | สถานะ |
 |---|---|
 | M0 ศึกษา/feasibility/license/safety | เสร็จ |
-| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — 54 tests: 53 PASS + 1 skip (C ภายใต้ node), C PASS แยกด้วย gcc (strict flags) |
+| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — ชุดทดสอบเว็บผ่านทั้งหมด (1 skip = C ภายใต้ node), C PASS แยกด้วย gcc (strict flags) |
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
 | M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` + ตัวตรวจ SHA-256 พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |

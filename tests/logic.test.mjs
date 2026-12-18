@@ -10,6 +10,7 @@ import { OpLock } from "../web/src/js/oplock.js";
 import { sha256hex, parseSums, verifyFiles, verifyBackup, backupFolder } from "../web/src/js/integrity.js";
 import { Log, scrub, buildReport, browserBrief } from "../web/src/js/report.js";
 import { support, choose } from "../web/src/js/usb.js";
+import { parseHash } from "../web/src/js/handoff.js";
 
 const dji = (name, pid = 0x20) => ({ vendorId: 0x2ca3, productId: pid, productName: name, serialNumber: "ABC123DEF456GHI" });
 const good = () => ({ devices: known(1), model: known("n3"), firmware: known("01.00.0900"), battery: known(80), charging: known(false),
@@ -213,4 +214,32 @@ test("the site never opens, claims or transfers to a USB device", async () => {
   const src = fs.readdirSync(new URL("../web/src/js/", import.meta.url)).map((f) => fs.readFileSync(new URL(`../web/src/js/${f}`, import.meta.url), "utf8")).join("\n");
   assert.doesNotMatch(src, /\.open\(\)|claimInterface|transferIn|transferOut|controlTransfer|selectConfiguration|isochronous/);
   assert.doesNotMatch(src, /fetch\(\s*["']https?:/, "no request to another site");
+});
+
+// Install hand-off: the SHA-256 the user pastes must never be silently "repaired" into a false match.
+const H = "a".repeat(64), HU = "A".repeat(64);
+test("parseHash accepts a clean 64-hex digest, any case, with separators", () => {
+  assert.deepEqual(parseHash(H), { state: "ok", hash: H });
+  assert.deepEqual(parseHash(HU), { state: "ok", hash: H });
+  assert.deepEqual(parseHash("  " + H + "  "), { state: "ok", hash: H });
+  const grouped = H.replace(/(.{8})/g, "$1 ").trim(); // spaces between groups
+  assert.deepEqual(parseHash(grouped), { state: "ok", hash: H });
+  assert.equal(parseHash(H.replace(/(.{4})/g, "$1:").replace(/:$/, "")).state, "ok");
+});
+test("parseHash strips a sha256: / SHA-256: label without eating its digits", () => {
+  assert.deepEqual(parseHash("sha256:" + H), { state: "ok", hash: H });
+  assert.deepEqual(parseHash("SHA-256: " + H), { state: "ok", hash: H });
+  assert.deepEqual(parseHash("SHA256 = " + H), { state: "ok", hash: H });
+});
+test("parseHash reads a SHA256SUMS line and keeps only the digest", () => {
+  assert.deepEqual(parseHash(H + "  OpenN3Display-Portable-Windows-x64.zip"), { state: "ok", hash: H });
+  assert.deepEqual(parseHash(H + " *OpenN3Display-Portable-Windows-x64.zip"), { state: "ok", hash: H });
+});
+test("parseHash rejects non-hex, wrong length, and never auto-fixes a corrupted digest", () => {
+  assert.equal(parseHash("a".repeat(32) + "z" + "a".repeat(32)).state, "invalid"); // would have falsely matched before
+  assert.equal(parseHash(H + "ab").state, "invalid"); // too long
+  assert.equal(parseHash("g".repeat(64)).state, "invalid"); // non-hex
+  assert.equal(parseHash("deadbeef").state, "incomplete"); // still typing
+  assert.equal(parseHash("").state, "empty");
+  assert.equal(parseHash("   ").state, "empty");
 });

@@ -139,6 +139,7 @@
   "install.verify.error": "Could not read the file",
   "install.verify.match": "Matches what you pasted — the file is intact",
   "install.verify.nomatch": "No match — do not use this file; download it again from the official source",
+  "install.verify.badformat": "Not a valid SHA-256 — it must be 64 hex characters",
   "install.warn": "Install only on Firmware 01.00.0900, back up first every time, one device at a time. Modifying the goggles risks permanent damage; follow the original's Safety &amp; Recovery, and do it at your own risk.",
   "install.links": "Guides: <a href=\"https://github.com/nitinbngowda/OpenN3Display/blob/main/docs/SETUP.md\">the original's setup</a> · <a href=\"https://github.com/nitinbngowda/OpenN3Display/blob/main/docs/SAFETY.md\">Safety &amp; Recovery</a> · <a href=\"https://github.com/nitinbngowda/OpenN3Display/releases\">Releases</a>",
 
