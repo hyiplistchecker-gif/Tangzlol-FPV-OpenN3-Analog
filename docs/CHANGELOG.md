@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-dev (install hand-off, review 3) — 2026-12-18
+- แก้ตาม Antigravity r5 (PASS, 3 MINOR): ข้อ 4 เดิมบอกผิดว่า Uninstall อยู่หน้าเดียวกัน — ตามโค้ดต้นฉบับอยู่หน้า **Device**; ใช้ชื่อปุ่มจริง
+  **Install Analog**, บอกว่า Persistent Root เปิด ADB ค้างไว้แม้รีสตาร์ต และปุ่ม **Use with this PC only** ข้ามขั้นนี้, เลือกเฉพาะ Interface 4 / MI_04 ใน Zadig;
+  คำเตือนเพิ่ม "อย่าถอดสาย USB หรือปิดแว่นระหว่างติดตั้ง"; คู่มือข้อ 4 ตรงกับหน้าแอป (กด "ตัดการเชื่อมต่อ", ตั้ง OTG Wired Connection เป็น OFF,
+  ห้ามถอดสายระหว่างติดตั้ง) และเลิกอ้างว่าเว็บ "แย่งการเชื่อมต่อ"
+- `parseHash`: digest สองชุดที่คั่นด้วยเครื่องหมาย (`<hex> - <hex>`) = invalid (r5 NOTE)
+- เทสต์: กรณีข้างบน + สแกน JS ทุกไฟล์ที่ build ออกมาว่าไม่มี `run_in_dji_services` / `rce_cmd` / `upgrade_test` / `vendor_push`
+
 ## 0.1.0-dev (install hand-off, review 2) — 2026-12-18
 - ทบทวนข้อความส่วนติดตั้งเทียบกับ SETUP.md ของต้นฉบับ: แก้ข้อ 3 ที่คลาดเคลื่อน ("ปิดโปรแกรมที่ใช้ adb") เป็น ปิด OTG Wired Connection +
   กด "ตัดการเชื่อมต่อ" ในหน้านี้ + สาย USB-C ที่ส่งข้อมูลได้; ข้อ 4 บอกตามจริงว่าโปรแกรมสำรองไฟล์ vendor, ต้องแบต 40%+ และติด Persistent Root

@@ -5,11 +5,11 @@
 | Milestone | สถานะ |
 |---|---|
 | M0 ศึกษา/feasibility/license/safety | เสร็จ |
-| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — ชุดทดสอบเว็บผ่านทั้งหมด (1 skip = C ภายใต้ node), C PASS แยกด้วย gcc (strict flags) |
+| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — ชุดทดสอบเว็บผ่านทั้งหมด (skip เฉพาะเทสต์ที่ต้องมี compiler C หรือ tree ที่ยังไม่ commit), C PASS แยกด้วย gcc (strict flags) |
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
 | M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` + ตัวตรวจ SHA-256 พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |
-| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) |
+| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 (แก้ r5) |
 | Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-c67fa2f8` (install hand-off), version `2e4259f5-…` (DEPLOY.md) |
 
 ## ข้อจำกัดหลักที่ผู้ใช้ต้องรู้

@@ -257,3 +257,7 @@ test("parseHash: separators alone are invalid, a half-typed label waits", () => 
   for (const s of ["---", ":::", " - : "]) assert.equal(parseHash(s).state, "invalid", JSON.stringify(s));
   for (const s of ["s", "sh", "sha", "sha-", "sha2", "SHA-25", "sha256", "sha256:", "SHA-256: "]) assert.equal(parseHash(s).state, "incomplete", s);
 });
+test("parseHash: two digests joined by punctuation are not a SHA256SUMS line", () => {
+  for (const sep of [" - ", " , ", " ; ", " : "]) assert.equal(parseHash(H + sep + H).state, "invalid", JSON.stringify(sep));
+  assert.deepEqual(parseHash(H + "  OpenN3Display-Portable-Windows-x64.zip"), { state: "ok", hash: H }); // still accepted
+});

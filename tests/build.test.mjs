@@ -132,4 +132,7 @@ test("app page hands install off to the original app with a local SHA-256 check"
   const hf = fs.readFileSync(path.join(dir, "handoff.js"), "utf8");
   assert.ok(hf.includes('crypto.subtle.digest("SHA-256"'), "handoff hashes locally");
   assert.ok(!/fetch\(|XMLHttpRequest|navigator\.usb/.test(hf), "handoff makes no request and touches no device");
+  // no emitted script carries the original's root channel
+  for (const js of fs.readdirSync(dir).filter((n) => n.endsWith(".js")))
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, js), "utf8"), /run_in_dji_services|rce_cmd|upgrade_test|vendor_push/, js);
 });

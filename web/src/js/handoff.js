@@ -23,7 +23,9 @@ export function parseHash(raw) {
   const s = typed.replace(/^sha-?256\s*[:=]?\s*/i, ""); // strip an optional label, not the digits of one
   if (!s) return { state: "incomplete" }; // the label alone, digest not pasted yet
   const sums = s.match(/^([0-9a-f]{64})\s+\*?(\S.*)$/i); // a SHA256SUMS line: digest, whitespace, filename
-  if (sums) return /[^0-9a-f\s]/i.test(sums[2]) ? { state: "ok", hash: sums[1].toLowerCase() } : { state: "invalid" }; // a hex-only "filename" is more digits
+  // a real filename starts with a name character and has something besides hex and separators;
+  // "<hex> - <hex>" or "<hex> <hex>" is two digests, not a SHA256SUMS line
+  if (sums) return /^[^\s:,;-]/.test(sums[2]) && /[^0-9a-f\s:-]/i.test(sums[2]) ? { state: "ok", hash: sums[1].toLowerCase() } : { state: "invalid" };
   const clean = s.replace(/[\s:-]/g, ""); // allow only spaces/colons/hyphens as separators inside the digest
   if (!clean) return { state: "invalid" }; // separators only
   if (/^[0-9a-f]{64}$/i.test(clean)) return { state: "ok", hash: clean.toLowerCase() };
