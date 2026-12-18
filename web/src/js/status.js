@@ -8,6 +8,9 @@ import { compatibility, preflight } from "./compat.js";
 export const BACKENDS = Object.freeze({ install: false, update: false, repair: false, uninstall: false, backup: false });
 
 export const ACTIONS = ["install", "update", "repair", "uninstall", "backup", "check", "report"];
+// Buttons the page shows: a write action appears only once it has a real backend. Until then the site is an
+// install guide, not an installer, so it shows no Install/Update/Repair/Uninstall/Backup button at all.
+export const SHOWN_ACTIONS = ACTIONS.filter((a) => !(a in BACKENDS) || BACKENDS[a]);
 
 /**
  * facts: see compat.js; plus analog: known({ installed, version, healthy }) | unknown, latest: version string.

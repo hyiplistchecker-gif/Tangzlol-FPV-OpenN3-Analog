@@ -4,7 +4,7 @@
 import { config, t } from "./i18n.js";
 import { known, unknown } from "./compat.js";
 import { identify, describe } from "./device.js";
-import { dashboard, ACTIONS } from "./status.js";
+import { dashboard, SHOWN_ACTIONS } from "./status.js";
 import { OpLock } from "./oplock.js";
 import { Log, buildReport, browserBrief } from "./report.js";
 import { support, choose, paired } from "./usb.js";
@@ -76,7 +76,7 @@ function render() {
   const st = $("status");
   st.textContent = t(d.status);
   st.className = "pill " + ({ "status.ready": "ok", "status.unsupported": "bad", "status.update": "warn", "status.needs_check": "warn", "status.unknown": "warn" }[d.status] ?? "");
-  $("actions").replaceChildren(...ACTIONS.map((a) => {
+  $("actions").replaceChildren(...SHOWN_ACTIONS.map((a) => {
     const wrap = document.createElement("div");
     wrap.className = "action";
     const b = document.createElement("button");

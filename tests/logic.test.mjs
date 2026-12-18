@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { identify, describe, deviceTag } from "../web/src/js/device.js";
 import { preflight, compatibility, known, unknown, SUPPORTED_FIRMWARE, MIN_BATTERY } from "../web/src/js/compat.js";
-import { dashboard, BACKENDS, ACTIONS } from "../web/src/js/status.js";
+import { dashboard, BACKENDS, ACTIONS, SHOWN_ACTIONS } from "../web/src/js/status.js";
 import { OpLock } from "../web/src/js/oplock.js";
 import { sha256hex, parseSums, verifyFiles, verifyBackup, backupFolder } from "../web/src/js/integrity.js";
 import { Log, scrub, buildReport, browserBrief } from "../web/src/js/report.js";
@@ -213,4 +213,9 @@ test("the site never opens, claims or transfers to a USB device", async () => {
   const src = fs.readdirSync(new URL("../web/src/js/", import.meta.url)).map((f) => fs.readFileSync(new URL(`../web/src/js/${f}`, import.meta.url), "utf8")).join("\n");
   assert.doesNotMatch(src, /\.open\(\)|claimInterface|transferIn|transferOut|controlTransfer|selectConfiguration|isochronous/);
   assert.doesNotMatch(src, /fetch\(\s*["']https?:/, "no request to another site");
+});
+
+test("the page shows no write button while there is no backend (install guide, not installer)", () => {
+  assert.ok(Object.values(BACKENDS).every((v) => v === false), "no write backend yet");
+  assert.deepEqual(SHOWN_ACTIONS, ["check", "report"]);
 });

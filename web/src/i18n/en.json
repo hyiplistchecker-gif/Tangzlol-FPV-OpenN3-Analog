@@ -12,7 +12,7 @@
   "nav.home": "Home",
   "nav.app": "Web app",
   "nav.guide": "Guide",
-  "nav.goggles": "Thai on the goggles",
+  "nav.goggles": "Thai on the goggles (prototype)",
   "nav.about": "About",
   "nav.skip": "Skip to main content",
 
@@ -28,8 +28,8 @@
   "footer.version": "Web version",
   "footer.privacy": "This site sends no goggles data and no personal data to a server. No sign-up, no login.",
 
-  "home.title": "A Thai guide to installing Analog FPV on DJI Goggles N3",
-  "home.lead": "A Thai web app that guides you step by step through installing 5.8 GHz Analog FPV on DJI Goggles N3 from the OpenN3Display project, and checks the goggles' connection (read-only) and state.",
+  "home.title": "A guide to installing Analog FPV on DJI Goggles N3, in Thai and English",
+  "home.lead": "A Thai and English web app that guides you step by step through installing 5.8 GHz Analog FPV on DJI Goggles N3 from the OpenN3Display project, and checks the goggles' connection (read-only) and state.",
   "home.cta": "Open the web app",
   "home.cta_guide": "Read the guide",
   "home.now_title": "What this version does",
@@ -37,9 +37,9 @@
   "home.now_2": "Shows what it could really read. What it could not read says \"Can't be checked\".",
   "home.now_3": "Shows the goggles' analog menu in Thai, drawn at the goggles' text sizes with Noto Sans Thai (a prototype, not on the goggles yet).",
   "home.now_4": "Makes a problem report on your own computer.",
-  "home.not_title": "What this version can't do yet",
-  "home.not_1": "Install, update, repair, uninstall and back up from the browser: these buttons are off, with the reason.",
-  "home.not_2": "To install Analog now, use the OpenN3Display Windows app and its guide.",
+  "home.not_title": "What this site does not do",
+  "home.not_1": "It does not install, update, repair, uninstall or back up anything on the goggles, and writes nothing to them (that needs root).",
+  "home.not_2": "Analog is installed with the OpenN3Display Windows app, following the install guide on the web app page.",
   "home.not_3": "Thai on the goggles is a prototype on the PC. It is not on the goggles yet.",
   "home.warn": "Firmware 01.00.0900 only, as the original says. Don't update the goggles to 01.00.1000 or later if you want OpenN3Display's analog.",
 
@@ -55,7 +55,7 @@
   "app.help.prepare.q": "How to prepare the goggles",
   "app.help.prepare.a": "Charge the goggles to at least 40 %. Switch them on and wait for the DJI menu. Set <b>Settings &gt; About &gt; OTG Wired Connection</b> to <b>OFF</b>, as the original says, and use a USB-C cable that carries data (a charge-only cable won't show the goggles).",
   "app.help.firmware.q": "How to check the firmware",
-  "app.help.firmware.a": "On the goggles open <b>Settings &gt; About</b> and read the firmware number. The original supports <code>01.00.0900</code> only. This site can't read the firmware from the goggles yet, so it says \"Can't be checked\": check it on the goggles yourself.",
+  "app.help.firmware.a": "On the goggles open <b>Settings &gt; About</b> and read the Firmware number. The original supports <code>01.00.0900</code> only. This site does not read the Firmware from the goggles, so it says \"Can't be checked\": check it on the goggles yourself.",
   "app.help.driver.q": "How to check the driver on Windows",
   "app.help.driver.a": "Open Device Manager and plug in the goggles. A DJI device there means the cable and port work. The browser can list the goggles once one of their parts uses the WinUSB driver, which the original app installs with Zadig on interface MI_04. This site installs and changes no driver.",
   "app.help.fail.q": "What if connecting fails",
@@ -91,7 +91,7 @@
   "val.charging": "Charging",
   "val.backup_verified": "Checked (SHA-256 matches)",
 
-  "dash.title": "Analog",
+  "dash.title": "Goggles status",
   "dash.status": "Status",
   "status.not_connected": "Goggles not connected",
   "status.not_installed": "Not installed",
@@ -129,7 +129,7 @@
   "dash.to_install": "See the install guide (with the OpenN3Display app)",
   "install.title": "Install / update guide (install with the OpenN3Display app)",
   "install.lead": "Writing to the goggles needs root. The OpenN3Display Windows app does that (it bundles every tool it needs); this site helps you do it right and safely, and writes nothing to the goggles itself.",
-  "install.lang": "The Analog menu the original app installs on the goggles is in <b>English</b>. Thai on the goggles is a prototype on the PC and is not on the goggles yet; what is in Thai now is this site (the guide and the install steps).",
+  "install.lang": "The Analog menu the original app installs on the goggles is in <b>English</b>. Thai on the goggles is a prototype on the PC and is not on the goggles yet; what is localized now is this site (the Thai and English guide and install steps).",
   "install.step1": "Download OpenN3Display-Portable-Windows-x64.zip from <a href=\"https://github.com/nitinbngowda/OpenN3Display/releases\">OpenN3Display Releases</a>",
   "install.step2": "Turn the goggles on and set Settings → About → OTG Wired Connection to OFF. If this page is connected to the goggles, press Disconnect first. Plug in a USB-C data cable, then unzip and open OpenN3Display.exe (ADB and everything else is bundled).",
   "install.step3": "In the app: click Install driver if it asks (choose only Interface 4 / MI_04 → WinUSB), then Connect. On the Analog page click Install Analog. The app checks the Firmware and the battery (40 % or more), backs up the goggles' vendor files, installs Analog, adds Settings &gt; Analog to the goggles and adds Persistent Root, which keeps ADB on after a restart until you uninstall (Use with this PC only skips both the goggles menu and Persistent Root; Analog then starts only from the app). Restart the goggles when it asks. Update now / Repair now show on the same page when needed; Uninstall is on the Device page.",
@@ -200,7 +200,7 @@
   "goggles.title": "Thai on the goggles (prototype)",
   "goggles.lead": "This draws the N3 analog menu with the font, sizes and positions of the original's code (640×360 units × 3 = 1920×1080), with the Thai font Noto Sans Thai and Thai vowel and tone placement. It is a prototype on the PC, not yet on the goggles.",
   "goggles.screen": "Screen",
-  "goggles.lang": "Goggles language",
+  "goggles.lang": "Preview language",
   "goggles.lang_th": "ไทย (Thai)",
   "goggles.lang_en": "English (original)",
   "goggles.scr.main": "Main menu",
@@ -222,7 +222,7 @@
   "goggles.loading_atlas": "Loading the goggles font...",
 
   "about.title": "About",
-  "about.lead": "OpenN3 Mod Tangzlol_FPV is a Thai web app and a Thai translation for the analog mode of OpenN3Display on DJI Goggles N3.",
+  "about.lead": "OpenN3 Mod Tangzlol_FPV is a Thai web app that guides you through installing the Analog mode of OpenN3Display on DJI Goggles N3 (it is not an installer), and a Thai translation of the goggles' menu, which is still a PC prototype.",
   "about.credit_h": "Original authors and contributors",
   "about.credit_lead": "OpenN3Display builds on the DJI goggles research community, as the original states:",
   "about.c.opendji": "<b>OpenDJI</b> (MIT): N3 root and ADB research, the safe /vendor update method, the file validator and the first PC receiver",
@@ -244,5 +244,5 @@
   "about.privacy_p": "No sign-up, login or payment. Data from the goggles stays in your browser. The problem report is made and saved on your own computer. The tangzlol-fpv.com domain uses Cloudflare, which may keep general visit statistics of the domain.",
   "about.history_h": "Version history",
   "about.v010.h": "0.1.0-dev — 18 December 2026",
-  "about.v010.p": "First version (Beta): Thai and English site, a read-only connection page, the Analog dashboard (write buttons off with their reasons), a Thai guide, a PC prototype of the Thai menu on the goggles and the full original credits. Not yet tested with real N3 goggles."
+  "about.v010.p": "First version (Beta): a Thai and English web app that guides the install (it is not an installer), a read-only connection page, a step-by-step Analog install guide with the OpenN3Display app (the goggles' menu is in English), a Thai guide, a PC prototype of the Thai menu on the goggles and the full original credits. Not yet tested with real N3 goggles."
 }
