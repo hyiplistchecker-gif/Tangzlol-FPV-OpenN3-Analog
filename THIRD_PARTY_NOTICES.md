@@ -23,8 +23,9 @@ Web application design and localization references: Tangzlol-FPV-Mod-analog
 | `web/src/assets/tangzlol-logo.png`, `tangzlol-logo-48.png` | All rights reserved, Tangzlol_FPV | the shop's logo; not covered by the GPL grant |
 
 No code of OpenN3Display is copied into this repository other than `n3_ui_font.h`. The goggles layout constants in
-`web/src/js/goggles-screens.js` restate values of OpenN3Display `device/analog-sdr/n3_ui_draw.h` (GPL-3.0-or-later)
-to preview the menu; this project is under the same licence.
+`web/src/js/goggles-screens.js`, and the boxes and backdrop the PC renderer `goggles/thai/n3_menu_pc.c` draws, restate
+and approximate values and the look of OpenN3Display `device/analog-sdr/n3_ui_draw.h` (GPL-3.0-or-later) to preview the
+menu; this project is under the same licence. The Thai text, its shaping and the Thai font are this project's own work.
 
 No code of Tangzlol-FPV-Mod-analog (AGPL-3.0-or-later) or tinkerglass is copied: they were read as design references.
 The Thai shaping rules here are the same rules as in that fork (work of the same author), written again for this

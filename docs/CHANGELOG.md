@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-dev (ต้นแบบเมนูไทย: mod + render บน PC) — 2026-12-18
+- ตาม Owner: พัฒนาต้นแบบเมนูไทยต่อ โดยทำเป็น **PC build ของไฟล์ mod ของเราเอง** ที่ render ทุกหน้าจอออกมาเป็นภาพได้โดยไม่ต้องต่อแว่น เว็บเป็นตัวอ้างอิง เครดิตต้นฉบับ
+- `goggles/thai/n3_menu_pc.c`: offline renderer วาดหน้าจอเต็ม (กล่อง + ข้อความไทย/อังกฤษ + HUD) จาก `n3_thai.h` + `n3_ui_font_th.h` ออกเป็น PPM
+- `tools/dump-screens.mjs`: dump layout ทุกหน้าจอจาก `web/src/js/goggles-screens.js` (แหล่งเดียวของตำแหน่ง) → `out/goggles/screens.dump`
+- `tools/png.mjs`: ตัวเขียน PNG (RGB, ใช้ zlib ของ Node ไม่มี dependency); `tools/build-goggles-pc.mjs`: รวบ 4 ขั้น (dump → compile → render → PNG), npm `goggles:pc`
+- หน้า `/goggles/` เพิ่มส่วน "ไฟล์ mod และการ render บน PC" ลิงก์ไฟล์ mod + วิธี build + เครดิต (goggles.pc_*); docs `THAI_MENU_PC.md`; ภาพตัวอย่าง `docs/evidence/goggles_pc/`
+- เทสต์ `tests/goggles-pc.test.mjs`: PNG writer, render ครบ 14 หน้าจอ 1920×1080, dump มีคำไทยจาก menu_th.tsv (ถ้าไม่มี C compiler = NOT RUN); พิกเซลข้อความ C↔JS ยังตรวจใน cross-c
+- ไม่แตะแว่น ไม่รูท ไม่เขียน firmware; ยังเป็นต้นแบบบน PC ยังไม่ได้ทดสอบกับแว่นจริง
+
 ## 0.1.0-dev (ขั้นตอนติดตั้งทีละขั้น + Zadig) — 2026-12-18
 - ตาม Owner (ผู้ทดสอบบอกว่ายังงง: ไม่เห็นขั้น Zadig และที่ดาวน์โหลด, ไม่ชัดว่าต้องเลือก Interface 4): **หน้าแอปเปลี่ยนเป็น "ติดตั้ง Analog บน DJI Goggles N3 ทีละขั้น"**
   8 ขั้นเป็นการ์ดแยก มีสารบัญกดไปแต่ละขั้น และช่อง "ทำขั้นนี้แล้ว" (ไม่บันทึกอะไร): เตรียมของ → ดาวน์โหลด → เตรียมแว่น → เปิดโปรแกรม → Driver (Zadig) → Connect → ติดตั้ง Analog → ใช้งาน

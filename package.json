@@ -5,11 +5,14 @@
   "description": "OpenN3 Mod Tangzlol_FPV: Thai web app and Thai goggles menu prototype for DJI Goggles N3 analog (based on OpenN3Display)",
   "license": "GPL-3.0-or-later",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node tools/build.mjs",
     "build:dev": "node tools/build.mjs --dev",
     "preview": "node tools/build.mjs --dev && node tools/serve.mjs",
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "goggles:pc": "node tools/build-goggles-pc.mjs"
   }
 }
