@@ -66,7 +66,7 @@ function render() {
     fact("info.analog", facts.analog, (v) => v.version ?? "-"),
     fact("info.install", facts.analog, (v) => t(v.installed ? (v.healthy ? "status.ready" : "status.needs_check") : "status.not_installed")),
     // the site has no backup backend: the row shows only when a backup state was really read (mock or a future backend)
-    ...(facts.backup.ok ? [fact("info.backup", facts.backup, (v) => (v === "verified" ? t("val.backup_verified") : String(v)))] : []),
+    ...(facts.backup?.ok ? [fact("info.backup", facts.backup, (v) => (v === "verified" ? t("val.backup_verified") : String(v)))] : []),
     fact("info.compat", d.compat === "unknown" ? unknown("why.firmware_unknown") : known(t(d.compat === "ok" ? "val.compat_ok" : "val.compat_unsupported"))),
   ];
   if (state.ident?.ids) {

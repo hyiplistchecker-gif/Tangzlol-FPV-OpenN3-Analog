@@ -175,7 +175,7 @@
   "inst.s7.warn": "While it installs, <b>do not unplug the USB cable and do not switch off the goggles</b>. Keep the backup the app makes. Modifying the goggles can damage them permanently; follow the original's Safety &amp; Recovery and do it at your own risk.",
   "inst.s7.note": "<b>Use with this PC only</b> adds no goggles menu and no Persistent Root; Analog then starts only from the app · If the goggles have an older version the button is <b>Update now</b>; a damaged or unfinished install shows <b>Repair now</b>",
   "inst.s8.h": "Use it on the goggles",
-  "inst.s8.li1": "On the goggles open <b>Settings &gt; Analog</b> and press <b>Start Analog</b>. The first time it shows \"Loading menu\" for about 24 seconds; the goggles have not frozen.",
+  "inst.s8.li1": "On the goggles open <b>Settings &gt; Analog</b> and press <b>Start Analog</b>. Right after Analog starts, pressing OK shows \"Loading menu\" until the DJI joystick is ready (about 24 seconds); the goggles have not frozen.",
   "inst.s8.li2": "OK opens the menu, Back goes back, and holding Back for 1.2 seconds leaves Analog for O4",
   "inst.s8.li3": "To uninstall: in the app open the <b>Device</b> page, click <b>Uninstall</b>, confirm with <b>Uninstall everything</b> with the goggles still plugged in, and restart the goggles",
   "inst.check": "Check the connection with this site (optional)",

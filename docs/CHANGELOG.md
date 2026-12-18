@@ -12,6 +12,7 @@
   MINOR: ปุ่ม Repair now (เดิม Repair), ขั้น 7 รีสตาร์ตโดยเสียบสายค้างไว้, ขั้น 8 "Loading menu" ราว 24 วินาที / กด Back ค้าง 1.2 วินาที / ยืนยัน Uninstall everything,
   ช่อง "ทำขั้นนี้แล้ว" ผูกกับหัวขั้นด้วย aria-describedby, `why.no_backend` บอก "ด้านบน" และไม่อ้างว่าเว็บอ่านข้อมูลนี้, แถว Backup ไม่แสดงเมื่อไม่ได้อ่านจริง,
   `msg.multiple` บอกให้ถอดให้เหลือเครื่องเดียว; NOTE: การ์ด SD (ไม่บังคับ), กรณีโปรแกรมขึ้น Turn off OTG Wired Connection, Couldn't read the goggles → Try again
+- Antigravity r13: **PASS** บน `951ea20` (0 BLOCKER/MAJOR); แก้ MINOR `facts.backup?.ok` (Local Preview `?mock=goggles-3` ล่ม ไม่กระทบ production) และ NOTE: "Loading menu" ขึ้นหลังเริ่ม Analog ทุกครั้งถ้ากด OK เร็วเกินไป (ไม่ใช่แค่ครั้งแรก)
 - เทสต์: ลิงก์ดาวน์โหลดตรง, ครบ 8 ขั้นพร้อมลิงก์สารบัญ, ขั้น Zadig ต้องมี List All Devices / BULK Interface (Interface 4) / 2CA3 0020 04 / WinUSB / Install Driver / Interface 0 / Interface 8
 
 ## 0.1.0-dev (เว็บช่วยแนะนำการติดตั้ง ไม่ใช่เว็บติดตั้ง) — 2026-12-18
