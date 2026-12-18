@@ -26,6 +26,18 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
    - `/OpenN3TangzlolFPV_x` (path อื่น) ไม่ใช่ของ Worker นี้; เว็บหลัก `/th` = 200; เว็บ GG3 `/TinkerGlassModTangzlolFPV/` = 200
 
 ## บันทึกการ deploy
+- 2026-12-18 (install hand-off): Owner สั่งพัฒนาต่อจน install บน web app ได้ → เลือกแนวทาง "ส่งต่อโปรแกรมต้นฉบับ" (เว็บไม่ root) →
+  เพิ่มส่วน `#install-howto` + ตัวตรวจ SHA-256 ในเบราว์เซอร์ (`c59d6c8`) → Antigravity r3 **CONDITIONAL PASS** (1 MAJOR: parser SHA-256 ปล่อย
+  prefix/hash เพี้ยนผ่าน) → แก้เป็น `parseHash` เข้มงวด + เทสต์ (`c67fa2f`) → r4 **PASS** (0 BLOCKER/MAJOR, 1 MINOR + 2 NOTE = harmless/fails-safe)
+  → build จาก `c67fa2f` (tree สะอาด) → `wrangler deploy --config wrangler.jsonc`
+  - version id `2e4259f5-40df-4251-b8cf-5ef979f2f68a`, อัปโหลด 16/34 ไฟล์ (18 เดิมซ้ำ), รุ่น `0.1.0-dev-c67fa2f8`
+  - curl: หน้า th+en ทั้งหมด + `sw.js` = 200; bare path = 308; `build-info.json` = 404; `static/c67fa2f8/handoff.js` = 200 และ
+    sha256 ตรงกับ build-info; handoff.js สด = รุ่น `parseHash` (ไม่มี fetch/XHR/navigator.usb); CSP self-only (`connect-src 'self'`),
+    `Permissions-Policy: usb=(self), ...`, `nosniff`, `X-Frame-Options: DENY`, static `immutable`
+  - ไม่กระทบที่อื่น: path สุ่ม → 404 เว็บหลัก, เว็บหลัก `/th` = 200, เว็บ GG3 = 200
+  - ยังไม่ทดสอบ: service worker register ในเบราว์เซอร์จริง (ข้อจำกัด pane), WebUSB กับแว่นจริง (HARDWARE_UAT)
+  - residual r4: 1 MINOR + 2 NOTE ใน `handoff.js` (multi-line SHA256SUMS รับเฉพาะบรรทัดแรก, separator-only → incomplete แทน invalid,
+    เลี่ยง hash ซ้ำของไฟล์ที่ถูกแทนที่) — ทั้งหมด fails-safe ไม่บล็อก deploy; เป็น polish รอบหน้า
 - 2026-12-18: Owner สั่ง "ส่งให้ antigravity ตรวจสอบ ในขั้นที่ยอมรับได้แล้ว deploy" → Antigravity r1 PASS (`e703545`) → r2 **PASS** บน `58cd880`
   (BLOCKER/MAJOR/MINOR 0) → build จาก `58cd880` (tree สะอาด) → `wrangler deploy --config wrangler.jsonc`
   - Worker `tangzlol-fpv-openn3` (ใหม่), route 2 รายการ, version id `61bcb210-e0b2-4350-905f-0b8f6a08cab1`, 33 ไฟล์
