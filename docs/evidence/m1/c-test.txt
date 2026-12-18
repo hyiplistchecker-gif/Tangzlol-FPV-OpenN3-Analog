@@ -1,0 +1,203 @@
+# commit 0ee64feeb59c9d068688f5add462c26c13f54eb3
+RENDER 0 2b8da08a Analog
+RENDER 0 a09c9c34 บันทึก
+RENDER 0 0a40eb18 ช่องสัญญาณ
+RENDER 0 fae4f2f3 ค้นหาช่องสัญญาณ
+RENDER 0 1841631e ตั้งค่าภาพ
+RENDER 0 8502ab9d การบันทึก
+RENDER 0 c22a2d3d ตั้งค่าขั้นสูง
+RENDER 0 5f5fbfe0 ออกจาก Analog
+RENDER 0 d45580e4 สแกน
+RENDER 0 bc93744f เริ่ม
+RENDER 0 1e7e1073 หยุด %s
+RENDER 0 50cb80b3 อัตราส่วนภาพ
+RENDER 0 0647aedf ความเข้มสี
+RENDER 0 2c35571a ขาวดำ
+RENDER 0 6a164c39 ระบบภาพ
+RENDER 0 787557c6 แถบสถานะ
+RENDER 0 2754bd01 รูปแบบไฟล์
+RENDER 0 7a0bdb04 ตัวถอดรหัส
+RENDER 0 94ac4470 ปรับแสงอัตโนมัติ
+RENDER 0 e041aa3b เสาอากาศ
+RENDER 0 9f8ec753 NTSC V-sign
+RENDER 0 e93d7a0b เล่นย้อนหลัง
+RENDER 0 baf8f198 แบนด์วิดท์
+RENDER 0 b33fa1a2 เปิด
+RENDER 0 12faff80 ปิด
+RENDER 0 fc8f43ac อัตโนมัติ
+RENDER 0 9dfb3b98 ใช้สองเสา
+RENDER 0 03d0acf3 ไฮบริด
+RENDER 0 5dfaa3fe คุณภาพ
+RENDER 0 bf8908f6 MP4 ไม่มี HUD
+RENDER 0 e2ae28d7 เลือก
+RENDER 0 12faff80 ปิด
+RENDER 0 2395f0b2 เปลี่ยน
+RENDER 0 287700a0 เมนู
+RENDER 0 e2ae28d7 เลือก
+RENDER 0 f04a5089 เล่น
+RENDER 0 fb1954c2 ไปช่องนี้
+RENDER 0 6b012afb คง %s
+RENDER 0 e4600092 ค้นหา
+RENDER 0 6d87a961 ไม่
+RENDER 0 eb729ea3 ออก
+RENDER 0 de467d55 ตอนนี้ %s
+RENDER 0 b77aaf7d กำลังโหลดเมนู
+RENDER 0 5910e64c ภาพยังแสดงตามปกติ
+RENDER 0 64bf3530 ค้นหาช่องสัญญาณ?
+RENDER 0 7af7de93 ออกจาก Analog?
+RENDER 0 cc58ff36 จอยสติ๊กยังใช้ไม่ได้
+RENDER 0 54153395 เปลี่ยนช่องในแอปบน PC
+RENDER 0 ccc84b03 ภาพจะหายไประหว่าง
+RENDER 0 dee7adc0 ที่แว่นค้นหา
+RENDER 0 8e596847 ภาพจะหายไป และ
+RENDER 0 155f2a3e กลับสู่หน้าจอ DJI ปกติ
+RENDER 0 3291e554 ไม่พบสัญญาณที่ %s
+RENDER 0 664a1f0e โดรนเปิดอยู่ และตั้งไว้ที่
+RENDER 0 bb01ba79 โดรนเปิดอยู่หรือไม่?
+RENDER 0 0f93628a เมนูหรือสแกน
+RENDER 0 787a62ad แว่น
+RENDER 0 ab68649d กำลังค้นหาช่องสัญญาณ
+RENDER 0 f801e8cc กำลังตรวจ %u MHz
+RENDER 0 bbace533 กำลังลอง %s, %u MHz
+RENDER 0 09b84f63 ไม่พบสัญญาณ
+RENDER 0 d9cfaecd สัญญาณอ่อน
+RENDER 0 593cce42 กำลังเริ่มระบบรับภาพ
+RENDER 0 c6b37af4 กำลังบันทึก
+RENDER 0 390bcd84 ไม่พบการ์ด SD
+RENDER 0 7db45050 พื้นที่จัดเก็บเต็ม
+RENDER 1 f8cfc1fa Analog
+RENDER 1 85d4759f บันทึก
+RENDER 1 d6c323ec ช่องสัญญาณ
+RENDER 1 c726e2a2 ค้นหาช่องสัญญาณ
+RENDER 1 b27d1ffa ตั้งค่าภาพ
+RENDER 1 93b90c9d การบันทึก
+RENDER 1 b4c83f5a ตั้งค่าขั้นสูง
+RENDER 1 41df2951 ออกจาก Analog
+RENDER 1 6caf412d สแกน
+RENDER 1 cd1ba93a เริ่ม
+RENDER 1 5c0ea781 หยุด %s
+RENDER 1 3ea74293 อัตราส่วนภาพ
+RENDER 1 982becf7 ความเข้มสี
+RENDER 1 6815ec3f ขาวดำ
+RENDER 1 c21828bb ระบบภาพ
+RENDER 1 e2498a84 แถบสถานะ
+RENDER 1 d0a1e8bf รูปแบบไฟล์
+RENDER 1 5b39a171 ตัวถอดรหัส
+RENDER 1 26359db3 ปรับแสงอัตโนมัติ
+RENDER 1 bf181c98 เสาอากาศ
+RENDER 1 511c1ee4 NTSC V-sign
+RENDER 1 d5e4e70e เล่นย้อนหลัง
+RENDER 1 ba6c5347 แบนด์วิดท์
+RENDER 1 eb2b5bc5 เปิด
+RENDER 1 a6557bf2 ปิด
+RENDER 1 9cbde8fb อัตโนมัติ
+RENDER 1 161b17f4 ใช้สองเสา
+RENDER 1 ddbd6c0a ไฮบริด
+RENDER 1 6274199b คุณภาพ
+RENDER 1 d0832028 MP4 ไม่มี HUD
+RENDER 1 f7d165f7 เลือก
+RENDER 1 a6557bf2 ปิด
+RENDER 1 eb31f20b เปลี่ยน
+RENDER 1 0bd956fe เมนู
+RENDER 1 f7d165f7 เลือก
+RENDER 1 b75701e3 เล่น
+RENDER 1 a9740fa1 ไปช่องนี้
+RENDER 1 cb0e5b0b คง %s
+RENDER 1 1643e9d1 ค้นหา
+RENDER 1 d7d6c11a ไม่
+RENDER 1 965f3daa ออก
+RENDER 1 efe1e7b7 ตอนนี้ %s
+RENDER 1 7e1f2aaf กำลังโหลดเมนู
+RENDER 1 4a4d92d1 ภาพยังแสดงตามปกติ
+RENDER 1 9c112648 ค้นหาช่องสัญญาณ?
+RENDER 1 a2df9b03 ออกจาก Analog?
+RENDER 1 cb9e05f4 จอยสติ๊กยังใช้ไม่ได้
+RENDER 1 16cd9fff เปลี่ยนช่องในแอปบน PC
+RENDER 1 1b2242ad ภาพจะหายไประหว่าง
+RENDER 1 8afb17ab ที่แว่นค้นหา
+RENDER 1 5ba2bc50 ภาพจะหายไป และ
+RENDER 1 b1f6a3ba กลับสู่หน้าจอ DJI ปกติ
+RENDER 1 de23c4a1 ไม่พบสัญญาณที่ %s
+RENDER 1 7b79e2e3 โดรนเปิดอยู่ และตั้งไว้ที่
+RENDER 1 56bdc6de โดรนเปิดอยู่หรือไม่?
+RENDER 1 be95a777 เมนูหรือสแกน
+RENDER 1 6a83a35e แว่น
+RENDER 1 5c689060 กำลังค้นหาช่องสัญญาณ
+RENDER 1 76908292 กำลังตรวจ %u MHz
+RENDER 1 e24a85ad กำลังลอง %s, %u MHz
+RENDER 1 ff4b7bc1 ไม่พบสัญญาณ
+RENDER 1 ce4d118e สัญญาณอ่อน
+RENDER 1 c44da637 กำลังเริ่มระบบรับภาพ
+RENDER 1 9b059bf3 กำลังบันทึก
+RENDER 1 37e8e30a ไม่พบการ์ด SD
+RENDER 1 d01e1cef พื้นที่จัดเก็บเต็ม
+RENDER 2 a9f9380f Analog
+RENDER 2 ee01b8a6 บันทึก
+RENDER 2 beebbec7 ช่องสัญญาณ
+RENDER 2 d655b213 ค้นหาช่องสัญญาณ
+RENDER 2 6c40c7d5 ตั้งค่าภาพ
+RENDER 2 d3cd788c การบันทึก
+RENDER 2 5a2e2bc4 ตั้งค่าขั้นสูง
+RENDER 2 dc27a3de ออกจาก Analog
+RENDER 2 dfe6e299 สแกน
+RENDER 2 b0991a6a เริ่ม
+RENDER 2 e21d6d0d หยุด %s
+RENDER 2 259ef5ad อัตราส่วนภาพ
+RENDER 2 a4f255a0 ความเข้มสี
+RENDER 2 c7b0973e ขาวดำ
+RENDER 2 1c049ef6 ระบบภาพ
+RENDER 2 1ce5f4f2 แถบสถานะ
+RENDER 2 0e4ab553 รูปแบบไฟล์
+RENDER 2 6d4fe745 ตัวถอดรหัส
+RENDER 2 05c1fc61 ปรับแสงอัตโนมัติ
+RENDER 2 98c46131 เสาอากาศ
+RENDER 2 5116c1b5 NTSC V-sign
+RENDER 2 afc3a8d4 เล่นย้อนหลัง
+RENDER 2 5c57810f แบนด์วิดท์
+RENDER 2 78cc1d1c เปิด
+RENDER 2 4fc7c916 ปิด
+RENDER 2 eae8e0c3 อัตโนมัติ
+RENDER 2 1d23f1af ใช้สองเสา
+RENDER 2 c2351331 ไฮบริด
+RENDER 2 392886b9 คุณภาพ
+RENDER 2 dbc6bbd2 MP4 ไม่มี HUD
+RENDER 2 c8c74e49 เลือก
+RENDER 2 4fc7c916 ปิด
+RENDER 2 29a03446 เปลี่ยน
+RENDER 2 6315cfac เมนู
+RENDER 2 c8c74e49 เลือก
+RENDER 2 c41696e5 เล่น
+RENDER 2 0ce683eb ไปช่องนี้
+RENDER 2 f305c734 คง %s
+RENDER 2 6bde908d ค้นหา
+RENDER 2 8df33d0a ไม่
+RENDER 2 5843d69c ออก
+RENDER 2 b73c3767 ตอนนี้ %s
+RENDER 2 7d87d24b กำลังโหลดเมนู
+RENDER 2 c0409e4a ภาพยังแสดงตามปกติ
+RENDER 2 c6d478e2 ค้นหาช่องสัญญาณ?
+RENDER 2 f75fbe2f ออกจาก Analog?
+RENDER 2 a1940389 จอยสติ๊กยังใช้ไม่ได้
+RENDER 2 e89a6acc เปลี่ยนช่องในแอปบน PC
+RENDER 2 d18f7f8d ภาพจะหายไประหว่าง
+RENDER 2 883bec5b ที่แว่นค้นหา
+RENDER 2 42a05d3e ภาพจะหายไป และ
+RENDER 2 afa838ce กลับสู่หน้าจอ DJI ปกติ
+RENDER 2 bca28b7e ไม่พบสัญญาณที่ %s
+RENDER 2 df9757ad โดรนเปิดอยู่ และตั้งไว้ที่
+RENDER 2 8b83dc9a โดรนเปิดอยู่หรือไม่?
+RENDER 2 e2b2a96e เมนูหรือสแกน
+RENDER 2 c542ff6c แว่น
+RENDER 2 fe2d3dc2 กำลังค้นหาช่องสัญญาณ
+RENDER 2 f2fcde98 กำลังตรวจ %u MHz
+RENDER 2 ab3e4238 กำลังลอง %s, %u MHz
+RENDER 2 f496beca ไม่พบสัญญาณ
+RENDER 2 ca1050be สัญญาณอ่อน
+RENDER 2 24ccc95c กำลังเริ่มระบบรับภาพ
+RENDER 2 ed2eb62b กำลังบันทึก
+RENDER 2 2528f740 ไม่พบการ์ด SD
+RENDER 2 8a7cb676 พื้นที่จัดเก็บเต็ม
+TIME en 1248.8 us per menu set (66 texts, 728 bytes), PC only
+TIME th 1152.1 us per menu set (66 texts, 1969 bytes), PC only
+WROTE out/menu_th.pgm
+RESULT vectors=25 cuts=379 texts=66 fails=0
