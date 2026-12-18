@@ -58,3 +58,13 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
     และ `static/c67fa2f8/handoff.js` = 404 (ไม่เหลือรุ่นเก่า); หน้าแอปสดไม่มี `pkg-file`/`handoff.js`, มี `Settings &gt; Analog`;
     CSP self-only, `Permissions-Policy: usb=(self), ...`, `nosniff`, `X-Frame-Options: DENY`; เว็บหลัก `/th` = 200
   - ยังไม่ทดสอบ: WebUSB กับแว่นจริง (HARDWARE_UAT), การติดตั้งด้วยโปรแกรมต้นฉบับบนแว่นจริง
+- **2026-12-18 (รอบ 3) — `aca4665` เว็บช่วยแนะนำการติดตั้ง ไม่ใช่เว็บติดตั้ง**: บอกภาษาเมนูบนแว่น (`daf7def`, r8 PASS → `b9f21e6`, r9 PASS)
+  → Owner: เน้นว่าไม่ใช่เว็บติดตั้ง (`5f805c7`) → r10 CONDITIONAL (2 MAJOR: ปุ่มเขียนแว่นที่ปิดไว้ + "ยังทำไม่ได้") → เอาปุ่มเขียนแว่นออก + ปรับข้อความ (`aca4665`)
+  → r11 **PASS** (0 BLOCKER/MAJOR, 4 MINOR + 4 NOTE ข้อความ/เอกสาร) → build จาก tree สะอาด → `wrangler deploy`
+  - version id `83f75705-fe10-4c8d-9455-660f4d6a0268`, อัปโหลด 16 ไฟล์ (17 เดิมซ้ำ), รุ่น `0.1.0-dev-aca4665a`
+  - curl: หน้า `/`, `app/`, `en/app/`, `guide/`, `en/guide/`, `about/`, `goggles/`, `sw.js`, `static/aca4665a/{app,status}.js` = 200;
+    ข้อความ "ไม่ใช่เว็บติดตั้ง" / "it is not an installer" อยู่บนหน้าจริง; CSP self-only, `usb=(self)`; เว็บหลัก `/th` = 200
+  - เบราว์เซอร์ (หน้าแอปจริง): ปุ่มมีแค่ "ตรวจสอบการเชื่อมต่อ" และ "ดาวน์โหลดรายงานปัญหา", กล่อง guide-only อยู่บนสุด, รุ่น `0.1.0-dev-aca4665a`
+  - residual r11 (ไม่บล็อก): EN `why.no_backend` ยังขึ้นต้น "This version…" ในแถวข้อมูล, `msg.multiple` บอก "ทุกอย่างถูกปิด" แต่ 2 ปุ่มยังกดได้,
+    ถ้อยคำ th/en ต่างกันเล็กน้อย, key ที่ไม่ได้ใช้ยังอยู่ใน `#site-config`
+  - ยังไม่ทดสอบ: WebUSB กับแว่นจริง (HARDWARE_UAT), การติดตั้งด้วยโปรแกรมต้นฉบับบนแว่นจริง
