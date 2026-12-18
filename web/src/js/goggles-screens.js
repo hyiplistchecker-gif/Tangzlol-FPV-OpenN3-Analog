@@ -55,6 +55,9 @@ const BASE_VIEW = {
  * Item: { kind: "box", x, y, w, h, r, color } in units, or { kind: "text", px, base, size, s, color, src }
  * with px the left edge in display pixels and base the baseline in units; src is the English it came from.
  */
+/** baseline of a UI.TEXT warning below UI.WARN_Y (upstream ui_warning) */
+export const WARN_BASE = 17;
+
 export function layout(sceneName, font, tr = (s) => s) {
   const scene = SCENES[sceneName];
   const v = { ...BASE_VIEW, ...scene };
@@ -157,13 +160,17 @@ export function layout(sceneName, font, tr = (s) => s) {
   if (warn) {
     const lo = panelRight ? panelRight + 10 : 20, pad = 12, max = UI.RIGHT - lo - 2 * pad;
     const s0 = T(warn[0]);
-    const size = uw(UI.TEXT, s0) <= max ? UI.TEXT : UI.SMALL;
+    // the goggles build (goggles/m5, n3_ui_ink_fits) takes the small size as well when marks would leave the strip:
+    // at UI.TEXT it has 17 units above the baseline and 5 below; a tone over an upper vowel needs more
+    const e = font.extent(UI.TEXT, s0);
+    const inkFits = -e.top <= WARN_BASE * UI.SCALE && e.bottom <= (UI.WARN_H - WARN_BASE) * UI.SCALE;
+    const size = uw(UI.TEXT, s0) <= max && inkFits ? UI.TEXT : UI.SMALL;
     const s = fit(size, s0, max);
     let w = uw(size, s) + 2 * pad;
     w += w & 1;
     const x = Math.floor((lo + UI.RIGHT - w) / 2);
     round(x, UI.WARN_Y, w, UI.WARN_H, warn[2]);
-    text(x + pad, UI.WARN_Y + (size === UI.TEXT ? 17 : 15), size, s, warn[1], warn[0]);
+    text(x + pad, UI.WARN_Y + (size === UI.TEXT ? WARN_BASE : 15), size, s, warn[1], warn[0]);
   }
 
   // the corners (ui_corners): channel with signal bars, goggles voltage

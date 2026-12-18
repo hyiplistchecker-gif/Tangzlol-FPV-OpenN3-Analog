@@ -1,0 +1,83 @@
+diff --git a/device/analog-sdr/n3_ui_draw.h b/device/analog-sdr/n3_ui_draw.h
+index a1a1f2a..ee101da 100644
+--- a/device/analog-sdr/n3_ui_draw.h
++++ b/device/analog-sdr/n3_ui_draw.h
+@@ -115,6 +115,10 @@ static void ui_round(ui_list *l, int x, int y, int w, int h, uint32_t color)
+     ui_rounded(l, x, y, w, h, 3, color);
+ }
+ 
++#ifdef N3_UI_THAI
++#include "n3_ui_thai.h" /* OpenN3 Mod Tangzlol_FPV: the texts in Thai (goggles/m5) */
++#endif
++
+ /* ---- text ---- */
+ 
+ /* The next character that is in the font, or NULL at the end. UTF-8; others are skipped. */
+@@ -136,6 +140,9 @@ static const ui_glyph *ui_next(const char **s, int size)
+ 
+ static int ui_text_px(int size, const char *s)
+ {
++#ifdef N3_UI_THAI
++    return n3_ui_px(size, s);
++#endif
+     int w = 0;
+     for (const ui_glyph *g; (g = ui_next(&s, size)); ) w += g->adv;
+     return w;
+@@ -147,14 +154,22 @@ static int ui_text_width(int size, const char *s)
+ }
+ 
+ /* Rows above and below the baseline that any letter of a size reaches, in display pixels. */
++#ifdef N3_UI_THAI
++static const short ui_up[3] = { N3_UI_TH_UP0, N3_UI_TH_UP1, N3_UI_TH_UP2 }, ui_down[3] = { 12, 16, 21 };
++#else
+ static const short ui_up[3] = { 36, 48, 63 }, ui_down[3] = { 12, 16, 21 };
++#endif
+ 
+ static void ui_text_at(ui_list *l, int px, int y, int size, const char *s, uint32_t color)
+ {
+     ui_item *it = ui_add(l, px, y * UI_SCALE - ui_up[size], ui_text_px(size, s), ui_up[size] + ui_down[size], color);
+     it->text = 1;
+     it->size = (uint8_t)size;
++#ifdef N3_UI_THAI
++    s = n3_ui_tr(s, it->s, sizeof it->s);
++#else
+     snprintf(it->s, sizeof it->s, "%s", s);
++#endif
+     UI_ON_TEXT(px / UI_SCALE, y, ui_text_width(size, s), size, s);
+ }
+ 
+@@ -172,6 +187,10 @@ static void ui_text_right(ui_list *l, int right, int y, int size, const char *s,
+ /* Copies s, shortened with "..." to at most max units. */
+ static void ui_fit(char *out, size_t cap, int size, const char *s, int max)
+ {
++#ifdef N3_UI_THAI
++    n3_ui_fit(out, cap, size, s, max);
++    return;
++#endif
+     snprintf(out, cap, "%s", s);
+     for (size_t n = strlen(out); n && ui_text_width(size, out) > max; ) {
+         n--;
+@@ -243,6 +262,10 @@ static inline int ui_ink(const ui_glyph *g, int gx, int gy)
+ 
+ static void ui_text_row(uint8_t *out, const ui_item *it, int dy, int chroma)
+ {
++#ifdef N3_UI_THAI
++    n3_ui_text_row(out, it, dy, chroma, ui_up[it->size]);
++    return;
++#endif
+     const char *s = it->s;
+     const int width = (int)CANVAS_W * UI_SCALE;
+     int pen = it->x;
+@@ -468,7 +491,12 @@ static void ui_card(ui_list *l, const ui_view *v)
+ static void ui_warning(ui_list *l, const char *s, uint32_t fg, uint32_t bg, int panel_right)
+ {
+     const int lo = panel_right ? panel_right + 10 : 20, pad = 12, max = UI_RIGHT - lo - 2 * pad;
++#ifdef N3_UI_THAI
++    const int size = ui_text_width(UI_TEXT, s) <= max &&
++                     n3_ui_ink_fits(UI_TEXT, s, 17 * UI_SCALE, (UI_WARN_H - 17) * UI_SCALE) ? UI_TEXT : UI_SMALL;
++#else
+     const int size = ui_text_width(UI_TEXT, s) <= max ? UI_TEXT : UI_SMALL;
++#endif
+     char fit[96];
+     ui_fit(fit, sizeof fit, size, s, max);
+     int w = ui_text_width(size, fit) + 2 * pad;

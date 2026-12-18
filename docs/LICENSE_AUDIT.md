@@ -17,4 +17,5 @@
 2. **ข้อยกเว้น GPL ข้อ 7 สำหรับ `n3_thai.h`** (ก่อน M5): ต้นฉบับให้สิทธิ์เพิ่มเติมให้ link กับไลบรารีปิดของ DJI
    (`dji_glasses`, `libduml_hal.so`, `libew_gls.so`) ในไฟล์ของตัวเอง ถ้าจะ compile `n3_thai.h` เข้า `n3_analog_disp`
    ไฟล์ของเราควรมีข้อความสิทธิ์เพิ่มเติมเดียวกัน ไม่เช่นนั้นการแจก binary ที่รวมกันอาจขัด GPL — ต้องให้ Owner (ผู้ถือลิขสิทธิ์) ตัดสิน
+   (2026-12-19: build ได้แล้วแต่ยังไม่แจก ไฟล์ที่เข้า binary คือ `n3_thai.h`, `goggles/m5/n3_ui_thai.h`, `n3_menu_th.h`, `n3_ui_font_th.h` (OFL) — ดู `docs/M5_PLAN.md` D1/D2)
 3. ส่งงานภาษาไทยกลับต้นฉบับ (PR ไป OpenN3Display) หรือไม่
