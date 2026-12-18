@@ -106,6 +106,7 @@ test("guide links to the original's setup and safety documents", () => {
   const g = site(prodDir, "guide/index.html");
   assert.ok(g.includes("https://github.com/nitinbngowda/OpenN3Display/releases"));
   assert.ok(g.includes("docs/SAFETY.md"));
+  assert.ok(site(prodDir, "en/guide/index.html").includes('href="/OpenN3TangzlolFPV/en/app/"'), "English guide links to the English app");
   assert.ok(g.includes('href="/OpenN3TangzlolFPV/app/"'));
 });
 

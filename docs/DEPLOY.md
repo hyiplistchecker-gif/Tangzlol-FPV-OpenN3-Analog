@@ -26,4 +26,16 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
    - `/OpenN3TangzlolFPV_x` (path อื่น) ไม่ใช่ของ Worker นี้; เว็บหลัก `/th` = 200; เว็บ GG3 `/TinkerGlassModTangzlolFPV/` = 200
 
 ## บันทึกการ deploy
-(ยังไม่มี)
+- 2026-12-18: Owner สั่ง "ส่งให้ antigravity ตรวจสอบ ในขั้นที่ยอมรับได้แล้ว deploy" → Antigravity r1 PASS (`e703545`) → r2 **PASS** บน `58cd880`
+  (BLOCKER/MAJOR/MINOR 0) → build จาก `58cd880` (tree สะอาด) → `wrangler deploy --config wrangler.jsonc`
+  - Worker `tangzlol-fpv-openn3` (ใหม่), route 2 รายการ, version id `61bcb210-e0b2-4350-905f-0b8f6a08cab1`, 33 ไฟล์
+    (`build-info.json` ไม่ถูก upload: 404)
+  - curl: `/`, `/app/`, `/guide/`, `/goggles/`, `/about/` และชุดเดียวกันใต้ `/en/`, `sw.js`, manifest, source tar.gz, static = 200;
+    `/OpenN3TangzlolFPV` → 308 ไป `/OpenN3TangzlolFPV/`; header `Permissions-Policy: usb=(self), ...` ค่าเดียว, CSP, nosniff,
+    `X-Frame-Options: DENY`; static `immutable`; รุ่นในหน้า `0.1.0-dev-58cd8803`; static + sw.js 20 ไฟล์ sha256 ตรงกับ build-info
+  - ไม่กระทบที่อื่น: `/OpenN3TangzlolFPV_x` ได้หน้า 404 ของเว็บหลัก (เหมือน path สุ่ม), เว็บหลัก `/th` = 200, เว็บ GG3 = 200
+  - browser pane ของแอป Claude: หน้าแสดงถูก, `navigator.usb` มี, ไม่มีแว่นจำลอง; Cloudflare Web Analytics แทรก
+    `static.cloudflareinsights.com/beacon.min.js` แต่ CSP บล็อก (console error 1 บรรทัด — ไม่มีการเก็บสถิติผ่านหน้านี้)
+  - **service worker: ยังไม่ได้ยืนยัน** — ลงทะเบียนไม่ได้ใน browser pane ("unknown error when fetching the script")
+    แต่ของเว็บ GG3 ที่เคยยืนยันใน Chrome จริงก็ล้มแบบเดียวกันใน pane → น่าจะเป็นข้อจำกัดของ pane (INFERRED); ต้องเปิดใน Chrome จริง
+  - ยังไม่ได้ทดสอบ WebUSB กับแว่นจริง (HARDWARE_UAT)

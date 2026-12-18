@@ -36,7 +36,7 @@ web/src/        หน้าเว็บ (HTML partials, CSS, ES modules ไม�
 goggles/thai/   ต้นแบบภาษาไทยบนแว่น: n3_thai.h (C), gen_atlas.py, vectors.tsv, menu_th.tsv, test_n3_thai.c
 goggles/upstream/  n3_ui_font.h + LICENSE-Roboto.txt จาก OpenN3Display v0.4.2 (ไม่แก้)
 tools/          build.mjs (สร้างเว็บ), serve.mjs (Local Preview)
-tests/          node --test (52 รายการ รวมเทียบผล C กับ JS)
+tests/          node --test (53 รายการ รวมเทียบผล C กับ JS)
 docs/           เอกสารโครงการ
 ```
 

@@ -21,7 +21,13 @@
 | มือถือ 375 px + dark mode: ไม่มี scroll แนวนอนของหน้า (`scrollWidth` = 375) | PASS | `06-app-mobile-dark.jpg` |
 | console error | ไม่มี | — |
 
-## Production — NOT TESTED (ดู DEPLOY.md; ผลจะบันทึกหลัง deploy)
+## Antigravity
+r1 PASS บน `e703545` (MINOR 12 แก้ใน `58cd880`) → r2 PASS บน `58cd880` (0/0/0, NOTE 5) — `docs/evidence/antigravity_r1`, `_r2`
+หลัง `58cd880`: เพิ่ม test ลิงก์คู่มืออังกฤษ (53/53 PASS) และเอกสาร — ไม่เปลี่ยนเว็บที่ deploy
+
+## Production (2026-12-18, `0.1.0-dev-58cd8803`) — PASS ยกเว้น service worker
+ทุกหน้า 200, redirect, header, sha256 ของไฟล์, ไม่กระทบเว็บหลัก/GG3 — รายละเอียดใน DEPLOY.md, ภาพใน `docs/evidence/deploy_2026-12-18/`
+service worker = NOT VERIFIED (browser pane ลงทะเบียนไม่ได้ ทั้งของเว็บนี้และเว็บ GG3)
 
 ## Hardware — NOT TESTED (HARDWARE_UAT.md ทุกข้อ)
 ไม่มีผลใดในรุ่นนี้เป็น HARDWARE VERIFIED

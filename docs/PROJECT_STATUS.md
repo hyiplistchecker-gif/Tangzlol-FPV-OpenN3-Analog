@@ -5,12 +5,12 @@
 | Milestone | สถานะ |
 |---|---|
 | M0 ศึกษา/feasibility/license/safety | เสร็จ |
-| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — 52/52 unit PASS, C PASS |
+| M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — 53/53 unit PASS, C PASS (strict flags) |
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
 | M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) |
-| Antigravity review | ดู `docs/evidence/antigravity_*` |
-| Deploy production | ดู DEPLOY.md บันทึกการ deploy |
+| Antigravity review | r1 PASS (`e703545`, MINOR 12) → r2 **PASS** (`58cd880`, MINOR 0) |
+| Deploy production | ขึ้นแล้ว 2026-12-18 รุ่น `0.1.0-dev-58cd8803` (DEPLOY.md) |
 
 ## ข้อจำกัดหลักที่ผู้ใช้ต้องรู้
 - เว็บอ่านได้เฉพาะชื่อ USB; รุ่นที่แสดงยังไม่ยืนยันกับแว่นจริง (N3 กับ Goggles 3 ใช้ USB ID เดียวกัน)
