@@ -4,6 +4,8 @@ OpenN3 Mod Tangzlol_FPV is free software under the GNU General Public License, v
 later version (`LICENSE`). It is based on OpenN3Display by nitinbngowda and is not affiliated with or endorsed by
 DJI or the OpenN3Display developers.
 
+> โครงการนี้พัฒนาต่อยอดจาก OpenN3Display โดย Tangzlol_FPV เพื่อเพิ่มภาษาไทยและปรับปรุงประสบการณ์ใช้งานผ่านเว็บไซต์ ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจาก DJI หรือทีมผู้พัฒนาโครงการต้นฉบับ
+
 Based on OpenN3Display by nitinbngowda — https://github.com/nitinbngowda/OpenN3Display (baseline v0.4.2,
 commit `38f6c0dcd09d975707f760bfec55e35827adbafa`)
 Thai localization and web interface by Tangzlol_FPV — https://tangzlol-fpv.com

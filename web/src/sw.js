@@ -20,8 +20,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.includes("/source/")) return;
   if (e.request.mode === "navigate") {
     e.respondWith(fetch(e.request).then((r) => {
-      const copy = r.clone();
-      if (r.ok) caches.open(CACHE).then((c) => c.put(e.request, copy));
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
       return r;
     }).catch(() => caches.match(e.request).then((r) => r ?? caches.match(BASE))));
     return;

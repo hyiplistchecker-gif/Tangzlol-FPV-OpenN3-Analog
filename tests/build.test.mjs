@@ -95,7 +95,8 @@ test("no request leaves the site: every src and stylesheet is local", () => {
   }
 });
 
-test("build-info lists a SHA-256 for every file written", () => {
+test("build-info lists a SHA-256 for every file written, and is not uploaded", () => {
+  assert.match(fs.readFileSync(path.join(prodDir, ".assetsignore"), "utf8"), /^build-info.json$/m);
   const info = JSON.parse(fs.readFileSync(path.join(prodDir, "build-info.json"), "utf8"));
   assert.ok(Object.keys(info.files).length > 30);
   for (const [f, h] of Object.entries(info.files)) assert.match(h, /^[0-9a-f]{64}$/, f);

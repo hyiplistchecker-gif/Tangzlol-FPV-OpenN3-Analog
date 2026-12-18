@@ -27,7 +27,7 @@ export async function verifyFiles(sums, files) {
   const problems = [];
   if (sums.size === 0) problems.push({ key: "integrity.empty" });
   for (const [name, want] of sums) {
-    if (!(name in files)) { problems.push({ key: "integrity.missing", file: name }); continue; }
+    if (!Object.hasOwn(files, name)) { problems.push({ key: "integrity.missing", file: name }); continue; }
     const got = await sha256hex(files[name]);
     if (got !== want) problems.push({ key: "integrity.mismatch", file: name });
   }

@@ -56,6 +56,7 @@ function fact(label, f, show) {
 function render() {
   const connected = !!state.device && !state.lost;
   const d = dashboard(facts, { connected, busy: lock.busy, latest: state.latest });
+  state.status = d.status;
   const modelText = (v) => (v === "n3" ? t("val.n3_from_name") : v === "other-goggles" ? t("val.other_goggles") : t("val.other_device"));
   const rows = [
     fact("info.model", facts.model, modelText),
@@ -125,6 +126,11 @@ async function inspect(device, signal) {
   const list = state.mock ? [device] : await paired(navigator.usb);
   if (signal.aborted) throw new Error("aborted: " + signal.reason);
   const count = state.mock ? state.mock.facts.devices.value : list.length;
+  if (!state.mock && !list.includes(device)) {   // gone before its disconnect event: fail closed
+    state.lost = true;
+    logLine("warn", "the chosen device is no longer in the allowed list");
+    throw new Error("lost: device not plugged in");
+  }
   logLine("info", `allowed DJI devices plugged in: ${count}`);
   progress(2);
   state.ident = identify(device);
@@ -155,22 +161,29 @@ async function connect() {
     await inspect(state.device, signal);
   });
   if (!r.ran) { note("msg.refused", "warn"); logLine("warn", `refused ${r.refused}: ${r.running} running`); }
-  if (r.error) { note("msg.error", "bad"); logLine("error", String(r.error?.stack ?? r.error)); progress(STEPS.length - 1, true); }
+  if (r.error) failed(r.error);
   render();
+}
+
+// a check that stopped: the USB-unplug message stays if that was the cause
+function failed(err) {
+  logLine("error", String(err?.stack ?? err));
+  if (state.lost) { note("msg.disconnected", "bad"); $("progress").hidden = true; }
+  else { note("msg.error", "bad"); progress(STEPS.length - 1, true); }
 }
 
 async function check() {
   if (!state.device) return;
   const r = await lock.run("check", (signal) => inspect(state.device, signal));
   if (!r.ran) note("msg.refused", "warn");
-  if (r.error) { note("msg.error", "bad"); logLine("error", String(r.error)); }
+  if (r.error) failed(r.error);
   render();
 }
 
 function disconnect() {
   state.device = null; state.ident = null; state.lost = false;
   facts = { devices: known(0), model: unknown("why.no_device"), ...unreadable() };
-  $("message").hidden = true; $("alert").hidden = true;
+  $("message").hidden = true; $("alert").hidden = true; $("progress").hidden = true;
   logLine("info", "disconnected by the user (nothing to close: the device was never opened)");
   render();
 }
@@ -179,7 +192,7 @@ function report() {
   const text = buildReport({
     app: { version: config.version, commit: config.commit }, browser: browserBrief(navigator.userAgent),
     webusb: state.mock ? "mock" : support(), device: state.device ? describe(state.device) : null, facts,
-    status: $("status").textContent, log, lang: config.lang,
+    status: state.status, log, lang: config.lang,
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
@@ -206,6 +219,7 @@ navigator.usb?.addEventListener("disconnect", (e) => {
     state.lost = true;
     lock.abort("usb disconnected");
     note("msg.disconnected", "bad");
+    $("progress").hidden = true;
     logLine("warn", "usb disconnect event for the connected device");
     render();
   }

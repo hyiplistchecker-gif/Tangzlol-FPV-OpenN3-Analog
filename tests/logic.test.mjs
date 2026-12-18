@@ -178,10 +178,12 @@ test("report: nothing personal, technical lines English", () => {
   const log = new Log();
   log.add("info", "device ABCDEF1234567890 at C:\\Users\\someone");
   const text = buildReport({ app: { version: "v", commit: "c" }, browser: browserBrief("Mozilla/5.0 (Windows NT 10.0) Chrome/131.0.0.0 Safari/537.36"),
-    webusb: "ok", device: describe(dji("DJI Goggles N3")), facts: { firmware: unknown("why.firmware_unknown") }, status: "s", log, lang: "th" });
+    webusb: "ok", device: describe(dji("DJI Goggles N3")), facts: { firmware: unknown("why.firmware_unknown"), analog: known({ installed: true, version: "0.4.1", healthy: true }) }, status: "status.update", log, lang: "th" });
   assert.doesNotMatch(text, /ABCDEF1234567890|someone|ABC123DEF456GHI/);
   assert.match(text, /browser: Chrome 131 on Windows/);
   assert.match(text, /firmware: unknown \(why.firmware_unknown\)/);
+  assert.match(text, /analog: installed=true, version=0.4.1, healthy=true/);
+  assert.match(text, /status: status.update/);
   assert.match(text, /Nothing in this file was sent anywhere/);
   assert.equal(browserBrief("Mozilla/5.0 (Windows NT 10.0) Chrome/131 Edg/131.0"), "Edge 131 on Windows");
   const small = new Log(3);

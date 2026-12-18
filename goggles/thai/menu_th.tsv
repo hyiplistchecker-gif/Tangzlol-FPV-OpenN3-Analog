@@ -60,8 +60,8 @@ Is your drone on?	โดรนเปิดอยู่หรือไม่?	car
 menu or scan	เมนูหรือสแกน	card
 Goggles	แว่น	hud
 Finding your channel	กำลังค้นหาช่องสัญญาณ	card
-Checking %u MHz	กำลังตรวจ %u MHz	card
-Trying %s, %u MHz	กำลังลอง %s, %u MHz	warn
+Checking %u MHz	ตรวจ %u MHz	card
+Trying %s, %u MHz	ลอง %s, %u MHz	warn
 No signal	ไม่พบสัญญาณ	warn
 Weak signal	สัญญาณอ่อน	warn
 Starting receiver	กำลังเริ่มระบบรับภาพ	card

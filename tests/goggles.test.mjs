@@ -45,6 +45,18 @@ test("menu table: every entry translated, no polite particles, placeholders kept
   }
 });
 
+// upstream formats these two into char[32] (n3_ui_draw.h ui_search_card "line", n3_analog_disp.c "trying"):
+// 31 bytes with the longest values (a two-character channel, a four-digit frequency)
+test("menu table: texts that upstream formats into 32-byte buffers fit them", () => {
+  for (const [en, args] of [["Checking %u MHz", ["5917"]], ["Trying %s, %u MHz", ["R5", "5917"]]]) {
+    const t = table.get(en)?.th;
+    assert.ok(t, en);
+    let i = 0;
+    const bytes = new TextEncoder().encode(t.replace(/%[su]/g, () => args[i++])).length;
+    assert.ok(bytes <= 31, `${en}: ${t} is ${bytes} bytes, upstream's buffer holds 31`);
+  }
+});
+
 test("FPV terms stay English in the goggles menu", () => {
   for (const term of ["Analog", "NTSC", "MHz", "HUD", "MP4", "SD", "DJI", "PC"]) {
     for (const [en, { th: t }] of table) if (new RegExp(`\\b${term}\\b`).test(en)) assert.match(t, new RegExp(term), `${en} → ${t}`);

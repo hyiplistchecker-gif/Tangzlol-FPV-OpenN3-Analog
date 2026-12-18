@@ -101,6 +101,27 @@ int main(int argc, char **argv)
         }
     }
 
+    /* bad input and small buffers (Antigravity r1): no overlong UTF-8, no cut inside a character, "..." kept */
+    {
+        const char *p = "\xC0\x80" "A";
+        CHECK(n3_utf8(&p) == 0xFFFDu, "overlong NUL decoded");
+        p = "\xED\xA0\x80";
+        CHECK(n3_utf8(&p) == 0xFFFDu, "surrogate decoded");
+        p = "\xF5\x80\x80\x80";
+        CHECK(n3_utf8(&p) == 0xFFFDu, "lead byte F5 decoded");
+        CHECK(n3_th_width(1, "\xC0\x80" "ABC") > n3_th_width(1, "ABC"), "text after an overlong NUL dropped");
+        char o[16] = "x";
+        n3_th_fit(1, "abc", 5000, o, 0);
+        CHECK(o[0] == 'x', "cap 0 wrote");
+        n3_th_fit(1, "abc", 5000, o, 1);
+        CHECK(o[0] == 0, "cap 1 not empty");
+        n3_th_fit(1, "\xE0\xB8\x81\xE0\xB8\x82", 5000, o, 5);   /* "กข" in 5 bytes: the cut needs "..." room */
+        CHECK(!strcmp(o, "\xE0\xB8\x81") || !strcmp(o, "..."), "cut inside a character: '%s'", o);
+        n3_th_fit(1, "AAAAAAAAAAAAAAAA", 455, o, 16);
+        size_t n = strlen(o);
+        CHECK(n >= 3 && !strcmp(o + n - 3, "..."), "dots lost: '%s'", o);
+    }
+
     for (int size = 0; size < 3; size++)
         for (int i = 0; i < texts; i++) {
             memset(canvas, 0, sizeof canvas);
@@ -121,6 +142,7 @@ int main(int argc, char **argv)
                 sink += n3_th_draw(canvas, RW, RH, 1, 10, 90, s);
                 if (!r) chars += strlen(s);
             }
+        (void)sink;
         const double us = (now_s() - t0) * 1e6 / rounds;
         printf("TIME %s %.1f us per menu set (%d texts, %zu bytes), PC only\n", lang ? "th" : "en", us, texts, chars);
     }

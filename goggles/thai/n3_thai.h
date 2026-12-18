@@ -19,7 +19,7 @@
 
 #define N3_TH_ID 0xF0000u /* a shaped Thai glyph: N3_TH_ID + slot; anything else is its own code point */
 
-static uint32_t n3_utf8(const char **s)
+static inline uint32_t n3_utf8(const char **s)
 {
     const unsigned char *p = (const unsigned char *)*s;
     uint32_t c = p[0];
@@ -31,17 +31,20 @@ static uint32_t n3_utf8(const char **s)
         c = c << 6 | (p[i] & 0x3Fu);
     }
     *s += n;
+    /* overlong forms, UTF-16 surrogates and values past U+10FFFF are not text */
+    if ((n == 2 && c < 0x80) || (n == 3 && c < 0x800) || (n == 4 && c < 0x10000) || (c >= 0xD800 && c <= 0xDFFF) || c > 0x10FFFFu)
+        return 0xFFFDu;
     return c;
 }
 
-static int n3_th_upper(uint32_t c) { return c == 0x0E31 || (c >= 0x0E34 && c <= 0x0E37) || c == 0x0E47 || c == 0x0E4D; }
-static int n3_th_tone(uint32_t c) { return c >= 0x0E48 && c <= 0x0E4C; }
-static int n3_th_lower(uint32_t c) { return c >= 0x0E38 && c <= 0x0E3A; }
-static int n3_th_tall(uint32_t c) { return c == 0x0E1B || c == 0x0E1D || c == 0x0E1F || c == 0x0E2C; }
-static int n3_th_desc(uint32_t c) { return c == 0x0E0E || c == 0x0E0F; }
-static int n3_th_tail(uint32_t c) { return c == 0x0E0D || c == 0x0E10; }
-static int n3_th_consonant(uint32_t c) { return c >= 0x0E01 && c <= 0x0E2E; }
-static int n3_th_mark(uint32_t c) { return n3_th_upper(c) || n3_th_tone(c) || n3_th_lower(c) || c == 0x0E4E; }
+static inline int n3_th_upper(uint32_t c) { return c == 0x0E31 || (c >= 0x0E34 && c <= 0x0E37) || c == 0x0E47 || c == 0x0E4D; }
+static inline int n3_th_tone(uint32_t c) { return c >= 0x0E48 && c <= 0x0E4C; }
+static inline int n3_th_lower(uint32_t c) { return c >= 0x0E38 && c <= 0x0E3A; }
+static inline int n3_th_tall(uint32_t c) { return c == 0x0E1B || c == 0x0E1D || c == 0x0E1F || c == 0x0E2C; }
+static inline int n3_th_desc(uint32_t c) { return c == 0x0E0E || c == 0x0E0F; }
+static inline int n3_th_tail(uint32_t c) { return c == 0x0E0D || c == 0x0E10; }
+static inline int n3_th_consonant(uint32_t c) { return c >= 0x0E01 && c <= 0x0E2E; }
+static inline int n3_th_mark(uint32_t c) { return n3_th_upper(c) || n3_th_tone(c) || n3_th_lower(c) || c == 0x0E4E; }
 
 typedef struct {
     uint32_t base;    /* the consonant the marks sit on; 0: none */
@@ -49,10 +52,10 @@ typedef struct {
     int am;           /* the SARA AA that follows a decomposed SARA AM is still to come */
 } n3_th_state;
 
-static uint32_t n3_th_id(int form, uint32_t c) { return N3_TH_ID + (uint32_t)form * 128u + (c - 0x0E00u); }
+static inline uint32_t n3_th_id(int form, uint32_t c) { return N3_TH_ID + (uint32_t)form * 128u + (c - 0x0E00u); }
 
 /* The next glyph of *s to draw, or 0 at the end. */
-static uint32_t n3_th_next(const char **s, n3_th_state *st)
+static inline uint32_t n3_th_next(const char **s, n3_th_state *st)
 {
     if (st->am) { st->am = 0; return n3_th_id(N3_TH_PLAIN, 0x0E32); }
     if (!**s) return 0;
@@ -79,7 +82,7 @@ static uint32_t n3_th_next(const char **s, n3_th_state *st)
 }
 
 /* The glyph of a shaped id at size 0..2 and the coverage array it points into; NULL: no glyph. */
-static const ui_glyph *n3_th_glyph(int size, uint32_t id, const uint32_t **bits)
+static inline const ui_glyph *n3_th_glyph(int size, uint32_t id, const uint32_t **bits)
 {
     const ui_glyph *g = NULL;
     if (id >= N3_TH_ID && id < N3_TH_ID + N3_TH_SLOTS) {
@@ -98,7 +101,7 @@ static const ui_glyph *n3_th_glyph(int size, uint32_t id, const uint32_t **bits)
 }
 
 /* Width of s at size 0..2 in display pixels; what has no glyph counts as '?'. */
-static int n3_th_width(int size, const char *s)
+static inline int n3_th_width(int size, const char *s)
 {
     n3_th_state st = { 0 };
     const uint32_t *bits;
@@ -112,7 +115,7 @@ static int n3_th_width(int size, const char *s)
 
 /* 1 if a text may be cut just before byte at (never inside a letter with its marks or before a following vowel,
  * never after a leading vowel). */
-static int n3_th_cut_ok(const char *s, size_t at)
+static inline int n3_th_cut_ok(const char *s, size_t at)
 {
     if (at == 0 || !s[at]) return 1;
     if (((unsigned char)s[at] & 0xC0) == 0x80) return 0;
@@ -126,19 +129,21 @@ static int n3_th_cut_ok(const char *s, size_t at)
     return !(before >= 0x0E40 && before <= 0x0E44);
 }
 
-/* Copies s to out, shortened with "..." at a place n3_th_cut_ok allows, to at most max_px. Returns out. */
-static char *n3_th_fit(int size, const char *s, int max_px, char *out, size_t cap)
+/* Copies s to out (cap bytes with its NUL), shortened with "..." at a place n3_th_cut_ok allows, to at most
+ * max_px. A text that does not fit in cap is shortened the same way, never cut inside a character. Returns out. */
+static inline char *n3_th_fit(int size, const char *s, int max_px, char *out, size_t cap)
 {
-    size_t n = strlen(s);
-    if (n >= cap) n = cap - 1;
+    if (!cap) return out;
+    const size_t len = strlen(s);
+    size_t n = len;
+    if (n >= cap) { n = cap - 1; while (n > 0 && !n3_th_cut_ok(s, n)) n--; }
     memcpy(out, s, n);
     out[n] = 0;
-    if (n3_th_width(size, out) <= max_px) return out;
+    if (n == len && n3_th_width(size, out) <= max_px) return out;
     const int dots = n3_th_width(size, "...");
-    while (n > 0) {
+    while (n > 0 && (n + 4 > cap || n3_th_width(size, out) + dots > max_px)) {
         do n--; while (n > 0 && !n3_th_cut_ok(s, n));
         out[n] = 0;
-        if (n3_th_width(size, out) + dots <= max_px || n == 0) break;
     }
     if (n + 4 <= cap) memcpy(out + n, "...", 4);
     return out;
@@ -146,7 +151,7 @@ static char *n3_th_fit(int size, const char *s, int max_px, char *out, size_t ca
 
 /* Draws s with its pen on the baseline at (x, y) into an 8-bit coverage buffer (offline renderer and tests);
  * returns the pen's x after it. Coverage 0..15 is scaled to 0..255 and the brighter value is kept. */
-static int n3_th_draw(uint8_t *buf, int stride, int height, int size, int x, int y, const char *s)
+static inline int n3_th_draw(uint8_t *buf, int stride, int height, int size, int x, int y, const char *s)
 {
     n3_th_state st = { 0 };
     const uint32_t *bits;

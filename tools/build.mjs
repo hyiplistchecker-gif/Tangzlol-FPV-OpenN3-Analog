@@ -132,6 +132,7 @@ export function build({ dev = false, out = path.join(ROOT, "out", "deploy"), bas
   for (const rel of written) files[rel] = createHash("sha256").update(fs.readFileSync(path.join(out, rel))).digest("hex");
   const info = { version, commit, dirty, dev, base, static: staticUrl, source: source ? "/" + source.replaceAll("\\", "/") : null, files };
   fs.writeFileSync(path.join(out, "build-info.json"), JSON.stringify(info, null, 2));
+  fs.writeFileSync(path.join(out, ".assetsignore"), "build-info.json\n.assetsignore\n");   // kept for checks, not uploaded
   return info;
 }
 

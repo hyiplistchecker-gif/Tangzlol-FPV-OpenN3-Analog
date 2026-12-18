@@ -33,7 +33,8 @@ export function browserBrief(ua = "") {
 }
 
 export function buildReport({ app, browser, webusb, device, facts, status, log, lang }) {
-  const fact = (f) => (f?.ok ? String(f.value) : `unknown (${f?.reason ?? "not read"})`);
+  const show = (v) => (v && typeof v === "object" ? Object.entries(v).map(([k, x]) => `${k}=${x}`).join(", ") : String(v));
+  const fact = (f) => (f?.ok ? show(f.value) : `unknown (${f?.reason ?? "not read"})`);
   const lines = [
     "OpenN3 Mod Tangzlol_FPV - problem report",
     `app: ${app.version} (${app.commit})`,
