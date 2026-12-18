@@ -4,14 +4,16 @@
 โดย**ไม่ต้องต่อแว่น** เว็บ (`/goggles/`) เป็นตัวอ้างอิงหน้าตาและลำดับเมนู ส่วน PC build พิสูจน์ว่าไฟล์ mod วาดหน้าจอจริงได้ด้วยตัวเอง
 ยังเป็นต้นแบบบน PC **ยังไม่ได้ติดตั้งหรือทดสอบกับแว่นจริง** ค่าเวลาใด ๆ คือเวลาบนเครื่องที่รัน ไม่ใช่ของแว่น
 
-## ไฟล์ mod ของเรา (GPL-3.0-or-later)
+## ไฟล์ mod ของเรา
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `goggles/thai/n3_thai.h` | จัดรูปสระ/วรรณยุกต์ไทย (positional forms), ถอด UTF-8, และตัดคำโดยไม่แยกสระ/วรรณยุกต์ออกจากพยัญชนะ — ไม่ใช้ shaping engine และไม่ alloc |
-| `goggles/thai/n3_ui_font_th.h` | ฟอนต์ไทย (Noto Sans Thai) + Latin (Roboto) เป็นพิกเซล สร้างโดย `gen_atlas.py` |
+| `goggles/thai/n3_ui_font_th.h` | ฟอนต์ไทย Noto Sans Thai (SIL OFL 1.1) + Latin Roboto (Apache-2.0) เป็นพิกเซล สร้างโดย `gen_atlas.py` |
 | `goggles/thai/menu_th.tsv` | คำแปลเมนู/HUD 66 ข้อความ (อังกฤษ → ไทย → ตำแหน่ง) |
-| `goggles/thai/n3_menu_pc.c` | PC renderer: วาดหน้าจอเต็ม (กล่อง + ข้อความ) จากไฟล์ด้านบน ออกเป็น PPM |
+| `goggles/thai/n3_menu_pc.c` | PC renderer: วาดหน้าจอเต็ม (กล่อง + ข้อความ) จากไฟล์ด้านบน ออกเป็น PPM (GPL-3.0-or-later) |
 | `goggles/thai/test_n3_thai.c` | เทสต์ shaping/ตัดคำ + เทียบพิกเซลข้อความกับฝั่ง JavaScript |
+
+ไฟล์ `.c`/`.h` ที่เราเขียนเป็น GPL-3.0-or-later; ยกเว้น `n3_ui_font_th.h` ที่รวม glyph จาก Noto Sans Thai (SIL OFL 1.1) และ Roboto (Apache-2.0) จึงมี SPDX เป็น `OFL-1.1` ตามฟอนต์
 
 เว็บใช้ไฟล์ชุดเดียวกัน: `web/src/js/thai-shape.js` (กฎเดียวกับ `n3_thai.h`), `goggles-font.js` (atlas เดียวกัน),
 `goggles-screens.js` (layout ทุกหน้าจอ) — C กับ JavaScript วาดข้อความพิกเซลตรงกัน (ตรวจใน `tests/cross-c.test.mjs` ด้วย `vectors.tsv`)
@@ -23,11 +25,11 @@ node tools/build-goggles-pc.mjs
 ```
 ทำ 4 ขั้น:
 1. `tools/dump-screens.mjs` อ่าน layout จาก `web/src/js/goggles-screens.js` (แหล่งเดียวของตำแหน่ง) เขียน `out/goggles/screens.dump` (พิกัดเป็นพิกเซลจอ 1920×1080)
-2. คอมไพล์ `goggles/thai/n3_menu_pc.c` (มีแต่ไฟล์ mod ของเรา ไม่พึ่ง dependency)
-3. รัน renderer → `out/goggles/<หน้าจอ>.<ภาษา>.ppm` ครบทุกหน้าจอ × (ไทย/อังกฤษ)
+2. คอมไพล์ `goggles/thai/n3_menu_pc.c` — ไม่ใช้ไลบรารีภายนอก (ลิงก์เฉพาะ `goggles/upstream/n3_ui_font.h` ของ OpenN3Display สำหรับ glyph Latin)
+3. รัน renderer → `out/goggles/<หน้าจอ>.<ภาษา>.ppm` ครบทั้ง 7 หน้าจอตัวอย่าง × (ไทย/อังกฤษ)
 4. `tools/png.mjs` แปลง PPM → PNG (ใช้ zlib ของ Node ไม่มี dependency)
 
-ได้ภาพที่ `out/goggles/`: `main`, `picture`, `advanced`, `loading`, `nosignal`, `search`, `leave` × `th`/`en`
+ได้ภาพครบทั้ง 7 หน้าจอตัวอย่างที่ `out/goggles/`: `main`, `picture`, `advanced`, `loading`, `nosignal`, `search`, `leave` × `th`/`en` (ยังไม่รวมหน้า channel grid / recordings / no-joystick / ask-scan ของต้นฉบับ)
 เทสต์ pipeline นี้: `tests/goggles-pc.test.mjs` (ถ้าไม่มี C compiler = NOT RUN)
 
 ## สิ่งที่เป็นของเรา vs ของต้นฉบับ

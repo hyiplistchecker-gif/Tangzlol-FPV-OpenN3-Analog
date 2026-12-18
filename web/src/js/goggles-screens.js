@@ -39,7 +39,7 @@ export const SCENES = {
   picture: { page: "picture", row: 0 },
   advanced: { page: "advanced", row: 2 },
   loading: { page: "loading" },
-  nosignal: { page: "closed", card: true },
+  nosignal: { page: "closed", card: true, bars: 0 },
   search: { page: "closed", searching: 5769 },
   leave: { page: "leave" },
 };

@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "n3_thai.h"
 
 #define W 1920
@@ -64,8 +65,12 @@ static void background(void)
 
 static void box(int x, int y, int w, int h, int r, int cr, int cg, int cb)
 {
-    for (int py = y; py < y + h; py++) {
-        for (int px = x; px < x + w; px++) {
+    if (w <= 0 || h <= 0) return;
+    if (r < 0) r = 0;
+    int py0 = y < 0 ? 0 : y, py1 = y + h > H ? H : y + h;   /* clamp to the canvas */
+    int px0 = x < 0 ? 0 : x, px1 = x + w > W ? W : x + w;
+    for (int py = py0; py < py1; py++) {
+        for (int px = px0; px < px1; px++) {
             if (r > 0) {                        /* leave the four corners rounded */
                 int dx = -1, dy = -1;
                 if (px < x + r && py < y + r) { dx = x + r - 1 - px; dy = y + r - 1 - py; }
@@ -81,16 +86,27 @@ static void box(int x, int y, int w, int h, int r, int cr, int cg, int cb)
 
 static int hex2(const char *s, int i) { char b[3] = { s[i], s[i + 1], 0 }; return (int)strtol(b, NULL, 16); }
 
-static void write_ppm(const char *dir, const char *name, const char *lang)
+/* a colour is exactly six hex digits (rrggbb); reject anything else so hex2 never reads junk */
+static int valid_hex6(const char *s)
+{
+    if (strlen(s) != 6) return 0;
+    for (int i = 0; i < 6; i++) if (!isxdigit((unsigned char)s[i])) return 0;
+    return 1;
+}
+
+static int write_ppm(const char *dir, const char *name, const char *lang)
 {
     char path[512];
-    snprintf(path, sizeof path, "%s/%s.%s.ppm", dir, name, lang);
+    int len = snprintf(path, sizeof path, "%s/%s.%s.ppm", dir, name, lang);
+    if (len < 0 || (size_t)len >= sizeof path) { fprintf(stderr, "path too long: %s/%s.%s\n", dir, name, lang); return 1; }
     FILE *o = fopen(path, "wb");
-    if (!o) { perror(path); return; }
-    fprintf(o, "P6\n%d %d\n255\n", W, H);
-    fwrite(rgb, 1, sizeof rgb, o);
-    fclose(o);
+    if (!o) { perror(path); return 1; }
+    if (fprintf(o, "P6\n%d %d\n255\n", W, H) < 0 || fwrite(rgb, 1, sizeof rgb, o) != sizeof rgb) {
+        perror(path); fclose(o); return 1;
+    }
+    if (fclose(o) != 0) { perror(path); return 1; }
     printf("WROTE %s\n", path);
+    return 0;
 }
 
 int main(int argc, char **argv)
@@ -100,38 +116,48 @@ int main(int argc, char **argv)
     if (!f) { perror(argv[1]); return 2; }
 
     char line[1024], scene[64] = "", lang[8] = "";
-    int screens = 0, open = 0;
+    int screens = 0, open = 0, errs = 0;
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
         if (!line[0] || line[0] == '#') continue;
         if (!strncmp(line, "SCENE ", 6)) {
-            sscanf(line + 6, "%63s %7s", scene, lang);
+            if (sscanf(line + 6, "%63s %7s", scene, lang) != 2
+                || strstr(scene, "..") || strpbrk(scene, "/\\") || strpbrk(lang, "/\\")) {
+                fprintf(stderr, "bad SCENE line: %s\n", line); errs++; open = 0; continue;
+            }
             memset(cov, 0, sizeof cov);
             background();
             open = 1;
         } else if (!strcmp(line, "END")) {
-            if (open) { write_ppm(argv[2], scene, lang); screens++; open = 0; }
+            if (open) { errs += write_ppm(argv[2], scene, lang); screens++; open = 0; }
         } else if (!strncmp(line, "BOX ", 4)) {
-            int x, y, w, h, r; char col[16];
-            if (sscanf(line + 4, "%d %d %d %d %d %15s", &x, &y, &w, &h, &r, col) == 6)
+            int x, y, w, h, r; char col[16] = "";
+            if (sscanf(line + 4, "%d %d %d %d %d %15s", &x, &y, &w, &h, &r, col) == 6 && valid_hex6(col))
                 box(x, y, w, h, r, hex2(col, 0), hex2(col, 2), hex2(col, 4));
+            else { fprintf(stderr, "bad BOX line: %s\n", line); errs++; }
         } else if (!strncmp(line, "TEXT ", 5)) {
-            int px, base, size, clipTop, clipH, n = 0; char col[16];
-            if (sscanf(line + 5, "%d %d %d %15s %d %d %n", &px, &base, &size, col, &clipTop, &clipH, &n) >= 6 && n) {
-                const char *s = line + 5 + n;
-                memset(cov, 0, sizeof cov);
-                n3_th_draw(cov, W, H, size, px, base, s);
-                int cr = hex2(col, 0), cg = hex2(col, 2), cb = hex2(col, 4);
-                int y0 = clipTop < 0 ? 0 : clipTop, y1 = clipTop + clipH > H ? H : clipTop + clipH;
-                for (int y = y0; y < y1; y++)
-                    for (int x = 0; x < W; x++) {
-                        int a = cov[(size_t)y * W + x];
-                        if (a) blend(x, y, cr, cg, cb, a);
-                    }
+            int px, base, size, clipTop, clipH, n = 0; char col[16] = "";
+            if (sscanf(line + 5, "%d %d %d %15s %d %d%n", &px, &base, &size, col, &clipTop, &clipH, &n) < 6
+                || !n || !valid_hex6(col) || size < 0 || size > 2 || clipH <= 0) {
+                fprintf(stderr, "bad TEXT line: %s\n", line); errs++; continue;
             }
-        }
+            if (line[5 + n] == ' ') n++;                 /* skip exactly one delimiter, keep leading spaces in text */
+            const char *s = line + 5 + n;
+            memset(cov, 0, sizeof cov);
+            n3_th_draw(cov, W, H, size, px, base, s);
+            int cr = hex2(col, 0), cg = hex2(col, 2), cb = hex2(col, 4);
+            long y1l = (long)clipTop + clipH;            /* clamp without overflowing int */
+            int y0 = clipTop < 0 ? 0 : clipTop, y1 = y1l > H ? H : (int)y1l;
+            for (int y = y0; y < y1; y++)
+                for (int x = 0; x < W; x++) {
+                    int a = cov[(size_t)y * W + x];
+                    if (a) blend(x, y, cr, cg, cb, a);
+                }
+        } else { fprintf(stderr, "unknown line: %s\n", line); errs++; }
     }
+    if (ferror(f)) { perror(argv[1]); errs++; }
+    if (open) { fprintf(stderr, "unterminated SCENE %s\n", scene); errs++; }
     fclose(f);
-    printf("RESULT screens=%d\n", screens);
-    return 0;
+    printf("RESULT screens=%d errors=%d\n", screens, errs);
+    return (errs || screens == 0) ? 1 : 0;
 }

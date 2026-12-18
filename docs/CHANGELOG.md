@@ -7,6 +7,7 @@
 - `tools/png.mjs`: ตัวเขียน PNG (RGB, ใช้ zlib ของ Node ไม่มี dependency); `tools/build-goggles-pc.mjs`: รวบ 4 ขั้น (dump → compile → render → PNG), npm `goggles:pc`
 - หน้า `/goggles/` เพิ่มส่วน "ไฟล์ mod และการ render บน PC" ลิงก์ไฟล์ mod + วิธี build + เครดิต (goggles.pc_*); docs `THAI_MENU_PC.md`; ภาพตัวอย่าง `docs/evidence/goggles_pc/`
 - เทสต์ `tests/goggles-pc.test.mjs`: PNG writer, render ครบ 14 หน้าจอ 1920×1080, dump มีคำไทยจาก menu_th.tsv (ถ้าไม่มี C compiler = NOT RUN); พิกเซลข้อความ C↔JS ยังตรวจใน cross-c
+- Antigravity review (goggles_pc_review) = **PASS** ไม่มี BLOCKER/MAJOR; เก็บ MINOR ที่คุ้มค่า: กันอินพุต dump/PNG ผิดรูป (n3_menu_pc.c คืน exit code, ตรวจ size/hex/ชื่อฉาก), เครดิต license ครบ (Noto Sans Thai SIL OFL 1.1, Roboto Medium Apache-2.0), แก้คำ "ทุกหน้าจอ"→"ทั้ง 7 หน้าจอตัวอย่าง", nosignal ตั้ง bars=0 (ไม่โชว์ขีดสัญญาณปลอม)
 - ไม่แตะแว่น ไม่รูท ไม่เขียน firmware; ยังเป็นต้นแบบบน PC ยังไม่ได้ทดสอบกับแว่นจริง
 
 ## 0.1.0-dev (ขั้นตอนติดตั้งทีละขั้น + Zadig) — 2026-12-18

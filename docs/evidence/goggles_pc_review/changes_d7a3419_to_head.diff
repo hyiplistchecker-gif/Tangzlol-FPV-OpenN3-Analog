@@ -1,0 +1,568 @@
+diff --git a/THIRD_PARTY_NOTICES.md b/THIRD_PARTY_NOTICES.md
+index ab01c12..e761a36 100644
+--- a/THIRD_PARTY_NOTICES.md
++++ b/THIRD_PARTY_NOTICES.md
+@@ -23,8 +23,9 @@ Web application design and localization references: Tangzlol-FPV-Mod-analog
+ | `web/src/assets/tangzlol-logo.png`, `tangzlol-logo-48.png` | All rights reserved, Tangzlol_FPV | the shop's logo; not covered by the GPL grant |
+ 
+ No code of OpenN3Display is copied into this repository other than `n3_ui_font.h`. The goggles layout constants in
+-`web/src/js/goggles-screens.js` restate values of OpenN3Display `device/analog-sdr/n3_ui_draw.h` (GPL-3.0-or-later)
+-to preview the menu; this project is under the same licence.
++`web/src/js/goggles-screens.js`, and the boxes and backdrop the PC renderer `goggles/thai/n3_menu_pc.c` draws, restate
++and approximate values and the look of OpenN3Display `device/analog-sdr/n3_ui_draw.h` (GPL-3.0-or-later) to preview the
++menu; this project is under the same licence. The Thai text, its shaping and the Thai font are this project's own work.
+ 
+ No code of Tangzlol-FPV-Mod-analog (AGPL-3.0-or-later) or tinkerglass is copied: they were read as design references.
+ The Thai shaping rules here are the same rules as in that fork (work of the same author), written again for this
+diff --git a/docs/CHANGELOG.md b/docs/CHANGELOG.md
+index 0e58f4d..f63e358 100644
+--- a/docs/CHANGELOG.md
++++ b/docs/CHANGELOG.md
+@@ -1,5 +1,14 @@
+ # Changelog
+ 
++## 0.1.0-dev (ต้นแบบเมนูไทย: mod + render บน PC) — 2026-12-18
++- ตาม Owner: พัฒนาต้นแบบเมนูไทยต่อ โดยทำเป็น **PC build ของไฟล์ mod ของเราเอง** ที่ render ทุกหน้าจอออกมาเป็นภาพได้โดยไม่ต้องต่อแว่น เว็บเป็นตัวอ้างอิง เครดิตต้นฉบับ
++- `goggles/thai/n3_menu_pc.c`: offline renderer วาดหน้าจอเต็ม (กล่อง + ข้อความไทย/อังกฤษ + HUD) จาก `n3_thai.h` + `n3_ui_font_th.h` ออกเป็น PPM
++- `tools/dump-screens.mjs`: dump layout ทุกหน้าจอจาก `web/src/js/goggles-screens.js` (แหล่งเดียวของตำแหน่ง) → `out/goggles/screens.dump`
++- `tools/png.mjs`: ตัวเขียน PNG (RGB, ใช้ zlib ของ Node ไม่มี dependency); `tools/build-goggles-pc.mjs`: รวบ 4 ขั้น (dump → compile → render → PNG), npm `goggles:pc`
++- หน้า `/goggles/` เพิ่มส่วน "ไฟล์ mod และการ render บน PC" ลิงก์ไฟล์ mod + วิธี build + เครดิต (goggles.pc_*); docs `THAI_MENU_PC.md`; ภาพตัวอย่าง `docs/evidence/goggles_pc/`
++- เทสต์ `tests/goggles-pc.test.mjs`: PNG writer, render ครบ 14 หน้าจอ 1920×1080, dump มีคำไทยจาก menu_th.tsv (ถ้าไม่มี C compiler = NOT RUN); พิกเซลข้อความ C↔JS ยังตรวจใน cross-c
++- ไม่แตะแว่น ไม่รูท ไม่เขียน firmware; ยังเป็นต้นแบบบน PC ยังไม่ได้ทดสอบกับแว่นจริง
++
+ ## 0.1.0-dev (ขั้นตอนติดตั้งทีละขั้น + Zadig) — 2026-12-18
+ - ตาม Owner (ผู้ทดสอบบอกว่ายังงง: ไม่เห็นขั้น Zadig และที่ดาวน์โหลด, ไม่ชัดว่าต้องเลือก Interface 4): **หน้าแอปเปลี่ยนเป็น "ติดตั้ง Analog บน DJI Goggles N3 ทีละขั้น"**
+   8 ขั้นเป็นการ์ดแยก มีสารบัญกดไปแต่ละขั้น และช่อง "ทำขั้นนี้แล้ว" (ไม่บันทึกอะไร): เตรียมของ → ดาวน์โหลด → เตรียมแว่น → เปิดโปรแกรม → Driver (Zadig) → Connect → ติดตั้ง Analog → ใช้งาน
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 2878a97..eb1442e 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -7,6 +7,6 @@
+ | M2 | WebUSB อ่านอย่างเดียว กับแว่น N3 จริง (ชื่ออุปกรณ์, การแยกรุ่น, ถอดสาย) | รอแว่นจริง + Owner (HARDWARE_UAT U-01…U-05) |
+ | M3 | ข้อมูล Firmware / แบตเตอรี่ / สถานะ Mod | **BLOCKED** — ต้องใช้ช่องทาง root ของต้นฉบับ (FEASIBILITY F-3) |
+ | M4 | ติดตั้ง / อัปเดต / ซ่อม / ถอน / สำรอง จากเว็บ | **BLOCKED** (เว็บไม่ root) — hand-off แล้ว: ส่วน `#install-howto` พาไปติดตั้งด้วยโปรแกรมต้นฉบับ (Owner directive 2026-12-18) |
+-| M5 | ภาษาไทยบนแว่น: build `n3_thai.h` + atlas เข้า `n3_analog_disp` ของต้นฉบับ, ทดสอบบนแว่น | ต้นแบบ PC เสร็จ; ต้องการ Owner อนุมัติ + ข้อยกเว้น GPL ข้อ 7 (LICENSE_AUDIT) + toolchain ARM |
++| M5 | ภาษาไทยบนแว่น: build `n3_thai.h` + atlas เข้า `n3_analog_disp` ของต้นฉบับ, ทดสอบบนแว่น | ต้นแบบ PC + offline renderer เต็มทุกหน้าจอเสร็จ (`tools/build-goggles-pc.mjs`, `n3_menu_pc.c`, docs `THAI_MENU_PC.md`); ยังต้องการ Owner อนุมัติ + ข้อยกเว้น GPL ข้อ 7 (LICENSE_AUDIT) + toolchain ARM เพื่อลงแว่นจริง |
+ | M6 | ส่งงานภาษาไทยให้ต้นฉบับ (PR) / ทำ build ภาษาไทยแยก | รอ Owner |
+ | M7 | ทดสอบผู้ใช้จริง (UAT) และรุ่น 1.0 | — |
+diff --git a/docs/THAI_MENU_PC.md b/docs/THAI_MENU_PC.md
+new file mode 100644
+index 0000000..c834c60
+--- /dev/null
++++ b/docs/THAI_MENU_PC.md
+@@ -0,0 +1,39 @@
++# ภาษาไทยบนแว่น — mod + render บน PC (prototype)
++
++ต้นแบบเมนู Analog ภาษาไทยของ DJI Goggles N3 เป็น **ไฟล์ mod ของเราเอง** ที่คอมไพล์และ render ออกมาเป็นภาพได้บน PC
++โดย**ไม่ต้องต่อแว่น** เว็บ (`/goggles/`) เป็นตัวอ้างอิงหน้าตาและลำดับเมนู ส่วน PC build พิสูจน์ว่าไฟล์ mod วาดหน้าจอจริงได้ด้วยตัวเอง
++ยังเป็นต้นแบบบน PC **ยังไม่ได้ติดตั้งหรือทดสอบกับแว่นจริง** ค่าเวลาใด ๆ คือเวลาบนเครื่องที่รัน ไม่ใช่ของแว่น
++
++## ไฟล์ mod ของเรา (GPL-3.0-or-later)
++| ไฟล์ | หน้าที่ |
++|---|---|
++| `goggles/thai/n3_thai.h` | จัดรูปสระ/วรรณยุกต์ไทย (positional forms), ถอด UTF-8, และตัดคำโดยไม่แยกสระ/วรรณยุกต์ออกจากพยัญชนะ — ไม่ใช้ shaping engine และไม่ alloc |
++| `goggles/thai/n3_ui_font_th.h` | ฟอนต์ไทย (Noto Sans Thai) + Latin (Roboto) เป็นพิกเซล สร้างโดย `gen_atlas.py` |
++| `goggles/thai/menu_th.tsv` | คำแปลเมนู/HUD 66 ข้อความ (อังกฤษ → ไทย → ตำแหน่ง) |
++| `goggles/thai/n3_menu_pc.c` | PC renderer: วาดหน้าจอเต็ม (กล่อง + ข้อความ) จากไฟล์ด้านบน ออกเป็น PPM |
++| `goggles/thai/test_n3_thai.c` | เทสต์ shaping/ตัดคำ + เทียบพิกเซลข้อความกับฝั่ง JavaScript |
++
++เว็บใช้ไฟล์ชุดเดียวกัน: `web/src/js/thai-shape.js` (กฎเดียวกับ `n3_thai.h`), `goggles-font.js` (atlas เดียวกัน),
++`goggles-screens.js` (layout ทุกหน้าจอ) — C กับ JavaScript วาดข้อความพิกเซลตรงกัน (ตรวจใน `tests/cross-c.test.mjs` ด้วย `vectors.tsv`)
++
++## build บน PC (ขั้นตอน "install on PC")
++ต้องมี C compiler (`cc`, `gcc` หรือ `clang`) และ Node อยู่บน PATH
++```
++node tools/build-goggles-pc.mjs
++```
++ทำ 4 ขั้น:
++1. `tools/dump-screens.mjs` อ่าน layout จาก `web/src/js/goggles-screens.js` (แหล่งเดียวของตำแหน่ง) เขียน `out/goggles/screens.dump` (พิกัดเป็นพิกเซลจอ 1920×1080)
++2. คอมไพล์ `goggles/thai/n3_menu_pc.c` (มีแต่ไฟล์ mod ของเรา ไม่พึ่ง dependency)
++3. รัน renderer → `out/goggles/<หน้าจอ>.<ภาษา>.ppm` ครบทุกหน้าจอ × (ไทย/อังกฤษ)
++4. `tools/png.mjs` แปลง PPM → PNG (ใช้ zlib ของ Node ไม่มี dependency)
++
++ได้ภาพที่ `out/goggles/`: `main`, `picture`, `advanced`, `loading`, `nosignal`, `search`, `leave` × `th`/`en`
++เทสต์ pipeline นี้: `tests/goggles-pc.test.mjs` (ถ้าไม่มี C compiler = NOT RUN)
++
++## สิ่งที่เป็นของเรา vs ของต้นฉบับ
++- **ของเรา (mod):** ข้อความไทย การจัดรูปสระ/วรรณยุกต์ ฟอนต์ไทย และตัวตัดคำ
++- **ของต้นฉบับ (เครดิต):** โครงเมนูและการวาดกล่อง/พื้นหลังใน `n3_menu_pc.c` และ `goggles-screens.js` ทำตามหน้าตาของ
++  OpenN3Display v0.4.2 (`device/analog-sdr/n3_ui_draw.h`, GPL-3.0-or-later) เพื่อพรีวิว; glyph Latin คือ Roboto จาก
++  `goggles/upstream/n3_ui_font.h` (Apache-2.0) การเขียน Analog ลงแว่นจริงยังเป็นงานของโปรแกรม Windows ต้นฉบับเท่านั้น
++
++เครดิตและสัญญาอนุญาตเต็ม: `THIRD_PARTY_NOTICES.md`
+diff --git a/docs/evidence/goggles_pc/advanced.th.png b/docs/evidence/goggles_pc/advanced.th.png
+new file mode 100644
+index 0000000..868922a
+Binary files /dev/null and b/docs/evidence/goggles_pc/advanced.th.png differ
+diff --git a/docs/evidence/goggles_pc/main.en.png b/docs/evidence/goggles_pc/main.en.png
+new file mode 100644
+index 0000000..0678041
+Binary files /dev/null and b/docs/evidence/goggles_pc/main.en.png differ
+diff --git a/docs/evidence/goggles_pc/main.th.png b/docs/evidence/goggles_pc/main.th.png
+new file mode 100644
+index 0000000..24c006d
+Binary files /dev/null and b/docs/evidence/goggles_pc/main.th.png differ
+diff --git a/docs/evidence/goggles_pc/search.th.png b/docs/evidence/goggles_pc/search.th.png
+new file mode 100644
+index 0000000..c258adb
+Binary files /dev/null and b/docs/evidence/goggles_pc/search.th.png differ
+diff --git a/goggles/thai/n3_menu_pc.c b/goggles/thai/n3_menu_pc.c
+new file mode 100644
+index 0000000..3f5fe2f
+--- /dev/null
++++ b/goggles/thai/n3_menu_pc.c
+@@ -0,0 +1,137 @@
++/* SPDX-License-Identifier: GPL-3.0-or-later */
++/* OpenN3 Mod Tangzlol_FPV: offline PC renderer for our Thai N3 analog menu mod (no goggles needed).
++ *
++ *   cc -O2 -std=c11 -I goggles/upstream -I goggles/thai goggles/thai/n3_menu_pc.c -o out/n3_menu_pc
++ *   out/n3_menu_pc out/goggles/screens.dump out/goggles      # writes <scene>.<lang>.ppm for every screen
++ *
++ * It reads out/goggles/screens.dump (tools/dump-screens.mjs, the same layout the website draws) and paints each
++ * N3 analog menu screen to a 1920x1080 PPM, drawing the Thai (or English) text with our own mod: n3_thai.h shapes
++ * and cuts the text, n3_ui_font_th.h holds the glyphs. The boxes and the backdrop are redrawn here to approximate
++ * upstream's look (OpenN3Display v0.4.2 device/analog-sdr/n3_ui_draw.h); the text is this project's localization,
++ * the same pixels the website's goggles font draws. This renders on a PC only and is not run on, or verified
++ * against, real goggles. Build and credits: docs/THAI_MENU_PC.md, THIRD_PARTY_NOTICES.md. */
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include "n3_thai.h"
++
++#define W 1920
++#define H 1080
++
++static unsigned char rgb[W * H * 3];
++static unsigned char cov[W * H];
++
++static void put(int x, int y, int r, int g, int b)
++{
++    if (x < 0 || x >= W || y < 0 || y >= H) return;
++    unsigned char *p = rgb + ((size_t)y * W + x) * 3;
++    p[0] = (unsigned char)r; p[1] = (unsigned char)g; p[2] = (unsigned char)b;
++}
++
++static void blend(int x, int y, int r, int g, int b, int a)
++{
++    if (x < 0 || x >= W || y < 0 || y >= H || a <= 0) return;
++    unsigned char *p = rgb + ((size_t)y * W + x) * 3;
++    p[0] = (unsigned char)((p[0] * (255 - a) + r * a) / 255);
++    p[1] = (unsigned char)((p[1] * (255 - a) + g * a) / 255);
++    p[2] = (unsigned char)((p[2] * (255 - a) + b * a) / 255);
++}
++
++/* a stop list for the backdrop gradient (a stand-in for the camera picture, as web/src/js/goggles-page.js draws) */
++static void lerp(double t, const int *a, const int *b, int *o)
++{
++    for (int i = 0; i < 3; i++) o[i] = (int)(a[i] + (b[i] - a[i]) * t + 0.5);
++}
++
++static void background(void)
++{
++    static const int sky[3] = { 0x3d, 0x6f, 0x9e }, horizon[3] = { 0x9c, 0xc3, 0xde };
++    static const int grass[3] = { 0x5f, 0x7f, 0x45 }, ground[3] = { 0x2f, 0x44, 0x23 };
++    for (int y = 0; y < H; y++) {
++        double t = (double)y / H;
++        int c[3];
++        if (t < 0.55) lerp(t / 0.55, sky, horizon, c);
++        else if (t < 0.56) lerp((t - 0.55) / 0.01, horizon, grass, c);
++        else lerp((t - 0.56) / 0.44, grass, ground, c);
++        for (int x = 0; x < W; x++) put(x, y, c[0], c[1], c[2]);
++    }
++    for (int i = 0; i < 6; i++) {               /* a few bright marks on the ground */
++        int bx = 200 + i * 300, by = 640 + (i % 2) * 40;
++        for (int y = by; y < by + 12; y++)
++            for (int x = bx; x < bx + 160; x++) blend(x, y, 255, 255, 255, (int)(0.18 * 255));
++    }
++}
++
++static void box(int x, int y, int w, int h, int r, int cr, int cg, int cb)
++{
++    for (int py = y; py < y + h; py++) {
++        for (int px = x; px < x + w; px++) {
++            if (r > 0) {                        /* leave the four corners rounded */
++                int dx = -1, dy = -1;
++                if (px < x + r && py < y + r) { dx = x + r - 1 - px; dy = y + r - 1 - py; }
++                else if (px >= x + w - r && py < y + r) { dx = px - (x + w - r); dy = y + r - 1 - py; }
++                else if (px < x + r && py >= y + h - r) { dx = x + r - 1 - px; dy = py - (y + h - r); }
++                else if (px >= x + w - r && py >= y + h - r) { dx = px - (x + w - r); dy = py - (y + h - r); }
++                if (dx >= 0 && dx * dx + dy * dy > r * r) continue;
++            }
++            put(px, py, cr, cg, cb);
++        }
++    }
++}
++
++static int hex2(const char *s, int i) { char b[3] = { s[i], s[i + 1], 0 }; return (int)strtol(b, NULL, 16); }
++
++static void write_ppm(const char *dir, const char *name, const char *lang)
++{
++    char path[512];
++    snprintf(path, sizeof path, "%s/%s.%s.ppm", dir, name, lang);
++    FILE *o = fopen(path, "wb");
++    if (!o) { perror(path); return; }
++    fprintf(o, "P6\n%d %d\n255\n", W, H);
++    fwrite(rgb, 1, sizeof rgb, o);
++    fclose(o);
++    printf("WROTE %s\n", path);
++}
++
++int main(int argc, char **argv)
++{
++    if (argc < 3) { fprintf(stderr, "usage: %s screens.dump out_dir\n", argv[0]); return 2; }
++    FILE *f = fopen(argv[1], "rb");
++    if (!f) { perror(argv[1]); return 2; }
++
++    char line[1024], scene[64] = "", lang[8] = "";
++    int screens = 0, open = 0;
++    while (fgets(line, sizeof line, f)) {
++        line[strcspn(line, "\r\n")] = 0;
++        if (!line[0] || line[0] == '#') continue;
++        if (!strncmp(line, "SCENE ", 6)) {
++            sscanf(line + 6, "%63s %7s", scene, lang);
++            memset(cov, 0, sizeof cov);
++            background();
++            open = 1;
++        } else if (!strcmp(line, "END")) {
++            if (open) { write_ppm(argv[2], scene, lang); screens++; open = 0; }
++        } else if (!strncmp(line, "BOX ", 4)) {
++            int x, y, w, h, r; char col[16];
++            if (sscanf(line + 4, "%d %d %d %d %d %15s", &x, &y, &w, &h, &r, col) == 6)
++                box(x, y, w, h, r, hex2(col, 0), hex2(col, 2), hex2(col, 4));
++        } else if (!strncmp(line, "TEXT ", 5)) {
++            int px, base, size, clipTop, clipH, n = 0; char col[16];
++            if (sscanf(line + 5, "%d %d %d %15s %d %d %n", &px, &base, &size, col, &clipTop, &clipH, &n) >= 6 && n) {
++                const char *s = line + 5 + n;
++                memset(cov, 0, sizeof cov);
++                n3_th_draw(cov, W, H, size, px, base, s);
++                int cr = hex2(col, 0), cg = hex2(col, 2), cb = hex2(col, 4);
++                int y0 = clipTop < 0 ? 0 : clipTop, y1 = clipTop + clipH > H ? H : clipTop + clipH;
++                for (int y = y0; y < y1; y++)
++                    for (int x = 0; x < W; x++) {
++                        int a = cov[(size_t)y * W + x];
++                        if (a) blend(x, y, cr, cg, cb, a);
++                    }
++            }
++        }
++    }
++    fclose(f);
++    printf("RESULT screens=%d\n", screens);
++    return 0;
++}
+diff --git a/package.json b/package.json
+index 006747c..31c15f9 100644
+--- a/package.json
++++ b/package.json
+@@ -5,11 +5,14 @@
+   "description": "OpenN3 Mod Tangzlol_FPV: Thai web app and Thai goggles menu prototype for DJI Goggles N3 analog (based on OpenN3Display)",
+   "license": "GPL-3.0-or-later",
+   "type": "module",
+-  "engines": { "node": ">=20" },
++  "engines": {
++    "node": ">=20"
++  },
+   "scripts": {
+     "build": "node tools/build.mjs",
+     "build:dev": "node tools/build.mjs --dev",
+     "preview": "node tools/build.mjs --dev && node tools/serve.mjs",
+-    "test": "node --test \"tests/*.test.mjs\""
++    "test": "node --test \"tests/*.test.mjs\"",
++    "goggles:pc": "node tools/build-goggles-pc.mjs"
+   }
+ }
+diff --git a/tests/goggles-pc.test.mjs b/tests/goggles-pc.test.mjs
+new file mode 100644
+index 0000000..da1460a
+--- /dev/null
++++ b/tests/goggles-pc.test.mjs
+@@ -0,0 +1,49 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// The PC build of our Thai menu mod renders every goggles screen offline. Needs a C compiler (cc/gcc/clang) on
++// PATH; without one the test is skipped and reported as NOT RUN. Pixel parity of the text with the JavaScript
++// (goggles font) renderer is covered by tests/cross-c.test.mjs; here we check the whole PC pipeline and its PNGs.
++import test from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import fs from "node:fs";
++import path from "node:path";
++import { ROOT, read } from "./helpers.mjs";
++import { parseMenuTable, SCENES } from "../web/src/js/goggles-screens.js";
++import { buildGogglesPc } from "../tools/build-goggles-pc.mjs";
++import { encodePng, ppmToPng } from "../tools/png.mjs";
++
++const cc = ["cc", "gcc", "clang"].find((c) => spawnSync(c, ["--version"]).status === 0);
++const scenes = Object.keys(SCENES);
++
++test("PNG writer round-trips a known image", () => {
++  const png = encodePng(2, 1, Buffer.from([255, 0, 0, 0, 255, 0]));
++  assert.equal(png.slice(0, 8).toString("hex"), "89504e470d0a1a0a");
++  assert.equal(png.readUInt32BE(16), 2);   // IHDR width
++  assert.equal(png.readUInt32BE(20), 1);   // IHDR height
++  const ppm = Buffer.concat([Buffer.from("P6\n2 1\n255\n"), Buffer.from([1, 2, 3, 4, 5, 6])]);
++  assert.equal(ppmToPng(ppm).readUInt32BE(16), 2);
++});
++
++test("PC build renders every goggles screen to a 1920x1080 PNG", { skip: !cc && "NOT RUN: no C compiler on PATH" }, () => {
++  const { pngs } = buildGogglesPc({ quiet: true });
++  assert.equal(pngs.length, scenes.length * 2, "one PNG per scene per language");
++  for (const name of scenes) for (const lang of ["en", "th"]) {
++    const p = path.join(ROOT, "out", "goggles", `${name}.${lang}.png`);
++    const b = fs.readFileSync(p);
++    assert.equal(b.slice(0, 8).toString("hex"), "89504e470d0a1a0a", `${name}.${lang}: PNG signature`);
++    assert.equal(b.readUInt32BE(16), 1920, `${name}.${lang}: width`);
++    assert.equal(b.readUInt32BE(20), 1080, `${name}.${lang}: height`);
++  }
++});
++
++test("the dump the renderer reads carries the Thai (and English) from menu_th.tsv", { skip: !cc && "NOT RUN: no C compiler on PATH" }, () => {
++  buildGogglesPc({ quiet: true });
++  const dump = read("out/goggles/screens.dump");
++  const table = parseMenuTable(read("goggles/thai/menu_th.tsv"));
++  assert.match(dump, /SCENE main th\n/);
++  // a Thai menu label the main screen shows, drawn by the C mod, is in the th dump and not in the en dump
++  const th = dump.slice(dump.indexOf("SCENE main th"), dump.indexOf("END", dump.indexOf("SCENE main th")));
++  const en = dump.slice(dump.indexOf("SCENE main en"), dump.indexOf("END", dump.indexOf("SCENE main en")));
++  assert.ok(th.includes(table.get("Channel").th) && !en.includes(table.get("Channel").th), "Channel is Thai in th, English in en");
++  assert.ok(en.includes("Channel"), "Channel stays English in en");
++});
+diff --git a/tools/build-goggles-pc.mjs b/tools/build-goggles-pc.mjs
+new file mode 100644
+index 0000000..c758e5b
+--- /dev/null
++++ b/tools/build-goggles-pc.mjs
+@@ -0,0 +1,66 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// OpenN3 Mod Tangzlol_FPV: build our Thai N3 analog menu mod on a PC and render every menu screen to a PNG.
++// No goggles are touched. This is the "install on PC" of the mod: it compiles our own files (goggles/thai/
++// n3_thai.h, n3_ui_font_th.h) and draws the same screens the website previews (web/src/js/goggles-screens.js).
++//
++//   node tools/build-goggles-pc.mjs            # -> out/goggles/<scene>.<lang>.png  (+ .ppm)
++//
++// Steps: 1) dump the website's screen layout; 2) compile goggles/thai/n3_menu_pc.c with cc/gcc; 3) run it to
++// write a PPM per screen; 4) convert each PPM to PNG. Needs a C compiler (cc or gcc) on PATH.
++import { spawnSync } from "node:child_process";
++import fs from "node:fs";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++import { ppmToPng } from "./png.mjs";
++
++const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
++const OUT = path.join(ROOT, "out", "goggles");
++const run = (cmd, args) => spawnSync(cmd, args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
++
++function findCc() {
++  for (const c of ["cc", "gcc", "clang"]) if (spawnSync(c, ["--version"]).status === 0) return c;
++  return null;
++}
++
++export function buildGogglesPc({ quiet = false } = {}) {
++  const say = (m) => { if (!quiet) console.log(m); };
++  const cc = findCc();
++  if (!cc) throw new Error("no C compiler (cc, gcc or clang) on PATH");
++
++  // 1) dump the website's layout
++  const dump = run(process.execPath, ["tools/dump-screens.mjs"]);
++  if (dump.status !== 0) throw new Error("dump-screens failed:\n" + dump.stderr);
++  say(dump.stdout.trim());
++
++  // 2) compile our mod's PC renderer
++  fs.mkdirSync(OUT, { recursive: true });
++  const exe = path.join(ROOT, "out", process.platform === "win32" ? "n3_menu_pc.exe" : "n3_menu_pc");
++  const c = run(cc, ["-O2", "-std=c11", "-Wall", "-Wextra", "-I", "goggles/upstream", "-I", "goggles/thai",
++    "goggles/thai/n3_menu_pc.c", "-o", exe]);
++  if (c.status !== 0) throw new Error("compile failed:\n" + c.stderr);
++  say(`compiled goggles/thai/n3_menu_pc.c with ${cc}`);
++
++  // 3) render every screen to a PPM
++  const r = run(exe, ["out/goggles/screens.dump", "out/goggles"]);
++  if (r.status !== 0) throw new Error("renderer failed:\n" + r.stderr + r.stdout);
++  const ppms = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("WROTE ")).map((l) => l.slice(6).trim());
++
++  // 4) PPM -> PNG
++  const pngs = [];
++  for (const ppm of ppms) {
++    const png = ppm.replace(/\.ppm$/, ".png");
++    fs.writeFileSync(png, ppmToPng(fs.readFileSync(ppm)));
++    pngs.push(png);
++  }
++  say(`rendered ${pngs.length} screens -> ${path.relative(ROOT, OUT)}/<scene>.<lang>.png`);
++  return { exe, ppms, pngs };
++}
++
++if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("build-goggles-pc.mjs")) {
++  try {
++    buildGogglesPc();
++  } catch (e) {
++    console.error("build-goggles-pc: " + e.message);
++    process.exit(1);
++  }
++}
+diff --git a/tools/dump-screens.mjs b/tools/dump-screens.mjs
+new file mode 100644
+index 0000000..ad88be2
+--- /dev/null
++++ b/tools/dump-screens.mjs
+@@ -0,0 +1,43 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// OpenN3 Mod Tangzlol_FPV: dump every goggles menu screen the web preview draws (goggles-screens.js) to a plain
++// text file the PC renderer (goggles/thai/n3_menu_pc.c) reads. The web stays the one source of the layout; the C
++// build draws the same boxes and the same texts with our own Thai mod (n3_thai.h + n3_ui_font_th.h), with no goggles.
++// Boxes and texts are already in display pixels (1920x1080). Run by tools/build-goggles-pc.mjs.
++import fs from "node:fs";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++import { GogglesFont } from "../web/src/js/goggles-font.js";
++import { SCENES, layout, parseMenuTable, UI } from "../web/src/js/goggles-screens.js";
++
++const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
++const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
++
++const font = new GogglesFont(JSON.parse(read("web/src/assets/goggles-atlas.json")));
++const table = parseMenuTable(read("goggles/thai/menu_th.tsv"));
++const th = (s) => table.get(s)?.th ?? s;
++const hex = (c) => c.replace("#", "").toLowerCase();
++
++const out = ["# OpenN3 Mod Tangzlol_FPV goggles screens, in display pixels (1920x1080). Generated by tools/dump-screens.mjs.",
++  "# SCENE <name> <lang> | BOX x y w h r rrggbb | TEXT px base size rrggbb clipTop clipH <utf-8 text> | END"];
++
++for (const name of Object.keys(SCENES)) {
++  for (const [lang, tr] of [["en", (s) => s], ["th", th]]) {
++    const up = lang === "th" ? UI.TH_UP : UI.UP;
++    out.push(`SCENE ${name} ${lang}`);
++    for (const it of layout(name, font, tr)) {
++      if (it.kind === "box") {
++        out.push(`BOX ${it.x * UI.SCALE} ${it.y * UI.SCALE} ${it.w * UI.SCALE} ${it.h * UI.SCALE} ${it.r * UI.SCALE} ${hex(it.color)}`);
++      } else if (it.s) {
++        // the web draws the text into a box up[size] rows above and DOWN[size] below the baseline, and clips to it
++        const base = it.base * UI.SCALE, clipTop = base - up[it.size], clipH = up[it.size] + UI.DOWN[it.size];
++        out.push(`TEXT ${it.px} ${base} ${it.size} ${hex(it.color)} ${clipTop} ${clipH} ${it.s}`);
++      }
++    }
++    out.push("END");
++  }
++}
++
++const dir = path.join(ROOT, "out", "goggles");
++fs.mkdirSync(dir, { recursive: true });
++fs.writeFileSync(path.join(dir, "screens.dump"), out.join("\n") + "\n");
++console.log(`dump-screens: ${Object.keys(SCENES).length} scenes x 2 languages -> out/goggles/screens.dump`);
+diff --git a/tools/png.mjs b/tools/png.mjs
+new file mode 100644
+index 0000000..3130fa3
+--- /dev/null
++++ b/tools/png.mjs
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// OpenN3 Mod Tangzlol_FPV: a tiny PNG writer (RGB, no dependencies) so the PC renderer's PPM screens can be viewed
++// and shown. Node's zlib does the compression; this adds the PNG chunks and CRCs.
++import zlib from "node:zlib";
++
++const crcTable = (() => {
++  const t = new Uint32Array(256);
++  for (let n = 0; n < 256; n++) {
++    let c = n;
++    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
++    t[n] = c >>> 0;
++  }
++  return t;
++})();
++
++function crc32(buf) {
++  let c = 0xffffffff;
++  for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
++  return (c ^ 0xffffffff) >>> 0;
++}
++
++function chunk(type, data) {
++  const len = Buffer.alloc(4);
++  len.writeUInt32BE(data.length, 0);
++  const typed = Buffer.concat([Buffer.from(type, "latin1"), data]);
++  const crc = Buffer.alloc(4);
++  crc.writeUInt32BE(crc32(typed), 0);
++  return Buffer.concat([len, typed, crc]);
++}
++
++/** RGB pixels (width*height*3 bytes) to a PNG buffer. */
++export function encodePng(width, height, rgb) {
++  const ihdr = Buffer.alloc(13);
++  ihdr.writeUInt32BE(width, 0);
++  ihdr.writeUInt32BE(height, 4);
++  ihdr[8] = 8;   // 8 bits per channel
++  ihdr[9] = 2;   // colour type 2 = truecolour RGB
++  const raw = Buffer.alloc((width * 3 + 1) * height);
++  for (let y = 0; y < height; y++) {
++    raw[y * (width * 3 + 1)] = 0;   // filter: none
++    rgb.copy(raw, y * (width * 3 + 1) + 1, y * width * 3, (y + 1) * width * 3);
++  }
++  return Buffer.concat([
++    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
++    chunk("IHDR", ihdr),
++    chunk("IDAT", zlib.deflateSync(raw, { level: 9 })),
++    chunk("IEND", Buffer.alloc(0)),
++  ]);
++}
++
++/** a binary PPM (P6) buffer to a PNG buffer. */
++export function ppmToPng(ppm) {
++  // header: "P6\n<w> <h>\n<max>\n" then raw RGB
++  let i = 0;
++  const token = () => {
++    while (ppm[i] === 0x20 || ppm[i] === 0x0a || ppm[i] === 0x0d || ppm[i] === 0x09) i++;
++    const start = i;
++    while (i < ppm.length && ppm[i] !== 0x20 && ppm[i] !== 0x0a && ppm[i] !== 0x0d && ppm[i] !== 0x09) i++;
++    return ppm.toString("latin1", start, i);
++  };
++  if (token() !== "P6") throw new Error("not a P6 PPM");
++  const width = Number(token()), height = Number(token()), max = Number(token());
++  if (max !== 255) throw new Error("PPM maxval must be 255");
++  i++;   // the single whitespace after maxval
++  const rgb = ppm.subarray(i, i + width * height * 3);
++  if (rgb.length !== width * height * 3) throw new Error("PPM body is the wrong size");
++  return encodePng(width, height, rgb);
++}
+diff --git a/web/src/i18n/en.json b/web/src/i18n/en.json
+index 28ac023..6ed8350 100644
+--- a/web/src/i18n/en.json
++++ b/web/src/i18n/en.json
+@@ -260,6 +260,10 @@
+   "goggles.fit_ok": "Fits",
+   "goggles.fit_over": "Too long",
+   "goggles.loading_atlas": "Loading the goggles font...",
++  "goggles.pc_title": "The mod files and the PC render",
++  "goggles.pc_p": "The Thai menu above is our own mod files (<code>n3_thai.h</code> places the vowels and tones and cuts the text, <code>n3_ui_font_th.h</code> holds the font, <code>menu_th.tsv</code> holds the translation). They compile and render every screen to an image on a PC, with no goggles. This site is the reference for the look and the order of the menu.",
++  "goggles.pc_how": "Build on a PC: <code>node tools/build-goggles-pc.mjs</code> (needs a C compiler) writes images to <code>out/goggles/</code> · Steps and credits: <a href=\"https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog/blob/main/docs/THAI_MENU_PC.md\">docs/THAI_MENU_PC.md</a> · Mod files: <a href=\"https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog/tree/main/goggles/thai\">goggles/thai</a>",
++  "goggles.pc_note": "It is still a prototype on the PC, not installed or tested on real goggles. It is under the GPL-3.0-or-later licence, based on OpenN3Display and using the Noto Sans Thai font.",
+   "about.title": "About",
+   "about.lead": "OpenN3 Mod Tangzlol_FPV is a Thai web app that guides you through installing the Analog mode of OpenN3Display on DJI Goggles N3 (it is not an installer), and a Thai translation of the goggles' menu, which is still a PC prototype.",
+   "about.credit_h": "Original authors and contributors",
+diff --git a/web/src/i18n/th.json b/web/src/i18n/th.json
+index 5e09a96..f13396a 100644
+--- a/web/src/i18n/th.json
++++ b/web/src/i18n/th.json
+@@ -260,6 +260,10 @@
+   "goggles.fit_ok": "พอดี",
+   "goggles.fit_over": "ล้น",
+   "goggles.loading_atlas": "กำลังโหลดฟอนต์ของแว่น...",
++  "goggles.pc_title": "ไฟล์ mod และการ render บน PC",
++  "goggles.pc_p": "เมนูไทยด้านบนเป็นไฟล์ mod ของเราเอง (<code>n3_thai.h</code> จัดรูปสระ-วรรณยุกต์และตัดคำ, <code>n3_ui_font_th.h</code> เก็บฟอนต์, <code>menu_th.tsv</code> เก็บคำแปล) คอมไพล์แล้ว render ทุกหน้าจอออกมาเป็นภาพได้บน PC โดยไม่ต้องต่อแว่น เว็บนี้เป็นตัวอ้างอิงหน้าตาและลำดับเมนู",
++  "goggles.pc_how": "build บน PC: <code>node tools/build-goggles-pc.mjs</code> (ต้องมี C compiler) ได้ภาพที่ <code>out/goggles/</code> · ขั้นตอนและเครดิต: <a href=\"https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog/blob/main/docs/THAI_MENU_PC.md\">docs/THAI_MENU_PC.md</a> · ไฟล์ mod: <a href=\"https://github.com/hyiplistchecker-gif/Tangzlol-FPV-OpenN3-Analog/tree/main/goggles/thai\">goggles/thai</a>",
++  "goggles.pc_note": "ยังเป็นต้นแบบบน PC ยังไม่ได้ติดตั้งหรือทดสอบกับแว่นจริง อยู่ภายใต้สัญญาอนุญาต GPL-3.0-or-later พัฒนาต่อยอดจาก OpenN3Display และใช้ฟอนต์ Noto Sans Thai",
+   "about.title": "เกี่ยวกับโครงการ",
+   "about.lead": "OpenN3 Mod Tangzlol_FPV เป็นเว็บแอปภาษาไทยที่ช่วยแนะนำการติดตั้งระบบ Analog ของ OpenN3Display บน DJI Goggles N3 (ไม่ใช่เว็บติดตั้ง) และงานแปลภาษาไทยของเมนูบนแว่น ซึ่งตอนนี้ยังเป็นต้นแบบบนคอมพิวเตอร์",
+   "about.credit_h": "เครดิตต้นฉบับและผู้มีส่วนร่วม",
+diff --git a/web/src/pages/goggles.html b/web/src/pages/goggles.html
+index b4f882d..56a8e2f 100644
+--- a/web/src/pages/goggles.html
++++ b/web/src/pages/goggles.html
+@@ -30,5 +30,11 @@
+   <p class="small">{{t:goggles.fit_lead}}</p>
+   <div class="table-wrap"><table class="fit" id="fit"><thead><tr><th>{{t:goggles.fit_en}}</th><th>{{t:goggles.fit_th}}</th><th>{{t:goggles.fit_room}}</th><th></th></tr></thead><tbody></tbody></table></div>
+ </section>
++<section class="card">
++  <h2>{{t:goggles.pc_title}}</h2>
++  <p>{{t:goggles.pc_p}}</p>
++  <p class="small">{{t:goggles.pc_how}}</p>
++  <p class="small">{{t:goggles.pc_note}}</p>
++</section>
+ <script type="module" src="{{static}}goggles-page.js"></script>
+ {{>foot}}

@@ -46,6 +46,7 @@ export function buildGogglesPc({ quiet = false } = {}) {
   const ppms = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("WROTE ")).map((l) => l.slice(6).trim());
 
   // 4) PPM -> PNG
+  if (ppms.length === 0) throw new Error("renderer wrote no screens");
   const pngs = [];
   for (const ppm of ppms) {
     const png = ppm.replace(/\.ppm$/, ".png");
@@ -56,7 +57,7 @@ export function buildGogglesPc({ quiet = false } = {}) {
   return { exe, ppms, pngs };
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("build-goggles-pc.mjs")) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     buildGogglesPc();
   } catch (e) {

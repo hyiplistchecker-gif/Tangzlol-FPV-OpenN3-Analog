@@ -10,7 +10,7 @@ import { ROOT, read, json } from "./helpers.mjs";
 import { GogglesFont } from "../web/src/js/goggles-font.js";
 import { parseMenuTable } from "../web/src/js/goggles-screens.js";
 
-const cc = ["cc", "gcc"].find((c) => spawnSync(c, ["--version"]).status === 0);
+const cc = ["cc", "gcc", "clang"].find((c) => spawnSync(c, ["--version"]).status === 0);
 test("C and JavaScript renderers agree, C shaping vectors pass", { skip: !cc && "NOT RUN: no C compiler on PATH" }, () => {
   const out = path.join(ROOT, "out");
   fs.mkdirSync(out, { recursive: true });

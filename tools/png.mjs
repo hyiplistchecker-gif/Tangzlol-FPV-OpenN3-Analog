@@ -30,6 +30,9 @@ function chunk(type, data) {
 
 /** RGB pixels (width*height*3 bytes) to a PNG buffer. */
 export function encodePng(width, height, rgb) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0)
+    throw new Error("encodePng: width and height must be positive integers");
+  if (rgb.length !== width * height * 3) throw new Error("encodePng: rgb length does not match width*height*3");
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
@@ -60,7 +63,11 @@ export function ppmToPng(ppm) {
   };
   if (token() !== "P6") throw new Error("not a P6 PPM");
   const width = Number(token()), height = Number(token()), max = Number(token());
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0)
+    throw new Error("PPM width/height must be positive integers");
   if (max !== 255) throw new Error("PPM maxval must be 255");
+  const ws = ppm[i];
+  if (ws !== 0x20 && ws !== 0x0a && ws !== 0x0d && ws !== 0x09) throw new Error("PPM: expected whitespace after maxval");
   i++;   // the single whitespace after maxval
   const rgb = ppm.subarray(i, i + width * height * 3);
   if (rgb.length !== width * height * 3) throw new Error("PPM body is the wrong size");
