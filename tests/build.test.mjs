@@ -114,24 +114,21 @@ test("a production build refuses an uncommitted tree when it must make the sourc
   assert.throws(() => build({ out: tmp("x") }), /clean, committed tree/);
 });
 
-test("app page hands install off to the original app with a local SHA-256 check", () => {
+test("app page hands install off to the original app (guide only, no file check, no device write)", () => {
   for (const rel of ["app/index.html", "en/app/index.html"]) {
     const h = site(prodDir, rel);
     assert.ok(h.includes('id="install-howto"'), `${rel}: hand-off section`);
-    assert.ok(h.includes('id="pkg-file"') && h.includes('id="pkg-expected"'), `${rel}: verifier inputs`);
     assert.ok(h.includes("https://github.com/nitinbngowda/OpenN3Display/releases"), `${rel}: releases link`);
-    assert.ok(/<script[^>]+handoff\.js"><\/script>/.test(h), `${rel}: loads handoff.js`);
+    // the SHA-256 step was removed on the Owner's call (2026-12-18): no file input, no hash box
+    assert.ok(!/type="file"|pkg-file|pkg-expected|handoff\.js/.test(h), `${rel}: no package-check step`);
     // no write path in the page's code; the copy names the original app as the one that installs,
     // and tells the user up front that installing adds Persistent Root and needs Firmware 01.00.0900
     assert.ok(!/navigator\.usb|requestDevice|run_in_dji_services|rce_cmd/i.test(h), `${rel}: no device code in the page`);
     assert.ok(h.includes("Persistent Root") && h.includes("01.00.1000"), `${rel}: discloses Persistent Root and the firmware limit`);
   }
-  // the verifier computes locally and uploads nothing
   const stat = path.join(prodDir, "OpenN3TangzlolFPV", "static");
   const dir = path.join(stat, fs.readdirSync(stat)[0]);
-  const hf = fs.readFileSync(path.join(dir, "handoff.js"), "utf8");
-  assert.ok(hf.includes('crypto.subtle.digest("SHA-256"'), "handoff hashes locally");
-  assert.ok(!/fetch\(|XMLHttpRequest|navigator\.usb/.test(hf), "handoff makes no request and touches no device");
+  assert.ok(!fs.existsSync(path.join(dir, "handoff.js")), "handoff.js is not shipped");
   // no emitted script carries the original's root channel
   for (const js of fs.readdirSync(dir).filter((n) => n.endsWith(".js")))
     assert.doesNotMatch(fs.readFileSync(path.join(dir, js), "utf8"), /run_in_dji_services|rce_cmd|upgrade_test|vendor_push/, js);

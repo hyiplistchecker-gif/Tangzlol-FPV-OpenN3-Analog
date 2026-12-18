@@ -8,13 +8,13 @@
 | M1 เว็บไทย/อังกฤษ + Local Preview + tests | เสร็จ — ชุดทดสอบเว็บผ่านทั้งหมด (skip เฉพาะเทสต์ที่ต้องมี compiler C หรือ tree ที่ยังไม่ commit), C PASS แยกด้วย gcc (strict flags) |
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
-| M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` + ตัวตรวจ SHA-256 พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |
-| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 (แก้ r5) |
+| M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |
+| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 **PASS** (`fd71925`) → ตัดขั้นตรวจ SHA-256 ตาม Owner → r7 |
 | Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-c67fa2f8` (install hand-off), version `2e4259f5-…` (DEPLOY.md) |
 
 ## ข้อจำกัดหลักที่ผู้ใช้ต้องรู้
 - เว็บอ่านได้เฉพาะชื่อ USB; รุ่นที่แสดงยังไม่ยืนยันกับแว่นจริง (N3 กับ Goggles 3 ใช้ USB ID เดียวกัน)
-- ติดตั้ง Analog ยังต้องใช้โปรแกรม Windows ของ OpenN3Display — หน้าแอปมีส่วน `#install-howto` พาไปติดตั้ง + ตรวจ SHA-256 ของ ZIP ในเบราว์เซอร์ (เว็บไม่ root, ไม่เขียนลงแว่น)
+- ติดตั้ง Analog ยังต้องใช้โปรแกรม Windows ของ OpenN3Display — หน้าแอปมีส่วน `#install-howto` พาไปติดตั้งทีละขั้น (เว็บไม่ root, ไม่เขียนลงแว่น)
 - ภาษาไทยบนแว่นยังไม่มีบนแว่นจริง
 
 ## Owner ตัดสินแล้ว (2026-12-18)

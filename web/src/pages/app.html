@@ -47,22 +47,8 @@
   <p>{{t:install.lead}}</p>
   <ol class="steps big-steps">
     <li>{{t:install.step1}}</li>
-    <li>
-      <p>{{t:install.step2}}</p>
-      <div class="verify">
-        <label class="file-label">{{t:install.verify.pick}}
-          <input type="file" id="pkg-file" accept=".zip">
-        </label>
-        <pre id="pkg-hash" class="hash" aria-live="polite" hidden></pre>
-        <label class="expect-label">{{t:install.verify.expect}}
-          <input type="text" id="pkg-expected" autocomplete="off" spellcheck="false" placeholder="sha256…" aria-describedby="pkg-note">
-        </label>
-        <div id="pkg-match" class="msg" role="status" aria-live="polite" hidden></div>
-        <p class="small" id="pkg-note">{{t:install.verify.note}}</p>
-      </div>
-    </li>
+    <li>{{t:install.step2}}</li>
     <li>{{t:install.step3}}</li>
-    <li>{{t:install.step4}}</li>
   </ol>
   <div class="msg warn">{{t:install.warn}}</div>
   <p class="small">{{t:install.links}}</p>
@@ -76,5 +62,4 @@
   </details>
 </section>
 <script type="module" src="{{static}}app.js"></script>
-<script type="module" src="{{static}}handoff.js"></script>
 {{>foot}}

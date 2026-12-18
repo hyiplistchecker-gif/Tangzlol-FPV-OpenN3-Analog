@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-dev (install hand-off, ตัดขั้นตรวจไฟล์) — 2026-12-18
+- **ตัดขั้น "ตรวจ SHA-256 ของไฟล์ ZIP"** ออกจากส่วนติดตั้งตามคำสั่ง Owner: การให้ผู้ใช้ไปคัดลอก hash จากหน้า Releases มาวางเองยุ่งยากเกินประโยชน์
+  (ตอนลองจริง ไฟล์ของ Owner ตรงกับค่าทางการ v0.4.2 `964ef752…` แต่ช่องเทียบมีค่าทดสอบค้างอยู่ จึงขึ้น "ไม่ตรง")
+  ลบ `handoff.js`, CSS ของตัวตรวจ, key `install.step2` / `install.verify.*` และเทสต์ `parseHash`; ขั้นตอนเหลือ 3 ข้อ (key เปลี่ยนเป็น step1–3)
+- แก้ตาม Antigravity r6 (PASS, 1 MINOR): ปุ่ม **Use with this PC only** ข้ามทั้งเมนู Settings &gt; Analog บนแว่นและ Persistent Root (เปิด Analog ได้จากโปรแกรมเท่านั้น)
+- เทสต์หน้าแอป: ต้องไม่มีช่องเลือกไฟล์/ตัวตรวจ และ `handoff.js` ต้องไม่ถูก ship
+
 ## 0.1.0-dev (install hand-off, review 3) — 2026-12-18
 - แก้ตาม Antigravity r5 (PASS, 3 MINOR): ข้อ 4 เดิมบอกผิดว่า Uninstall อยู่หน้าเดียวกัน — ตามโค้ดต้นฉบับอยู่หน้า **Device**; ใช้ชื่อปุ่มจริง
   **Install Analog**, บอกว่า Persistent Root เปิด ADB ค้างไว้แม้รีสตาร์ต และปุ่ม **Use with this PC only** ข้ามขั้นนี้, เลือกเฉพาะ Interface 4 / MI_04 ใน Zadig;
