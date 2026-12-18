@@ -26,6 +26,15 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
    - `/OpenN3TangzlolFPV_x` (path อื่น) ไม่ใช่ของ Worker นี้; เว็บหลัก `/th` = 200; เว็บ GG3 `/TinkerGlassModTangzlolFPV/` = 200
 
 ## บันทึกการ deploy
+- 2026-12-19 (Thai menu PC build): Owner สั่งทำต้นแบบเมนูไทยต่อเป็น PC build ของไฟล์ mod เราเอง ใช้เว็บเป็น reference ให้เครดิตต้นฉบับ →
+  feature `35777bd` (n3_menu_pc.c + dump-screens + png.mjs + build-goggles-pc + เว็บส่วน "ไฟล์ mod และการ render บน PC") → Antigravity
+  review (goggles_pc_review) **PASS** (0 BLOCKER/MAJOR) → เก็บ MINOR ที่คุ้มค่า `5554f68` (กันอินพุต dump/PNG, เครดิต OFL/Apache, nosignal
+  bars=0, "ทั้ง 7 หน้าจอตัวอย่าง") → build จาก `5554f68` (tree สะอาด) → `wrangler deploy`
+  - version id `faae8dc9-0843-4d1d-84a2-a2315f1090f5`, อัปโหลด 15/33 ไฟล์ (18 เดิมซ้ำ), รุ่น `0.1.0-dev-5554f682`
+  - curl: th+en ทั้งหมด (/, /goggles/, /app/, /about/) = 200; `static/5554f682/goggles-screens.js` = 200; หน้า /goggles/ มีส่วนใหม่ +
+    เครดิต (Noto Sans Thai SIL OFL 1.1, ลิงก์ goggles/thai, "ทั้ง 7 หน้าจอ")
+  - ไม่กระทบที่อื่น: เว็บหลัก `/th` = 200
+  - ยังไม่ push GitHub (รอ Owner); PC build เป็นต้นแบบ ยังไม่ทดสอบกับแว่นจริง
 - 2026-12-18 (install hand-off): Owner สั่งพัฒนาต่อจน install บน web app ได้ → เลือกแนวทาง "ส่งต่อโปรแกรมต้นฉบับ" (เว็บไม่ root) →
   เพิ่มส่วน `#install-howto` + ตัวตรวจ SHA-256 ในเบราว์เซอร์ (`c59d6c8`) → Antigravity r3 **CONDITIONAL PASS** (1 MAJOR: parser SHA-256 ปล่อย
   prefix/hash เพี้ยนผ่าน) → แก้เป็น `parseHash` เข้มงวด + เทสต์ (`c67fa2f`) → r4 **PASS** (0 BLOCKER/MAJOR, 1 MINOR + 2 NOTE = harmless/fails-safe)
