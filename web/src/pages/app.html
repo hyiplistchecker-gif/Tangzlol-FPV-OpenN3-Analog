@@ -1,0 +1,56 @@
+{{>head}}
+<div id="mock-slot"></div>
+<section class="card connect" aria-labelledby="app-title">
+  <h1 id="app-title">{{t:app.title}}</h1>
+  <ol class="steps"><li>{{t:app.step1}}</li><li>{{t:app.step2}}</li><li>{{t:app.step3}}</li></ol>
+  <p class="cta-row">
+    <button type="button" class="btn primary big" id="connect">{{t:app.connect}}</button>
+    <button type="button" class="btn" id="disconnect" hidden>{{t:app.disconnect}}</button>
+  </p>
+  <p class="small">{{t:app.readonly_note}}</p>
+  <div id="message" class="msg" role="status" aria-live="polite" hidden></div>
+  <div id="alert" class="msg bad" role="alert" hidden></div>
+</section>
+
+<section class="card" aria-labelledby="help-title">
+  <h2 id="help-title">{{t:app.help_title}}</h2>
+  <details><summary>{{t:app.help.prepare.q}}</summary><p>{{t:app.help.prepare.a}}</p></details>
+  <details><summary>{{t:app.help.firmware.q}}</summary><p>{{t:app.help.firmware.a}}</p></details>
+  <details><summary>{{t:app.help.driver.q}}</summary><p>{{t:app.help.driver.a}}</p></details>
+  <details><summary>{{t:app.help.fail.q}}</summary><p>{{t:app.help.fail.a}}</p></details>
+  <details><summary>{{t:app.help.browser.q}}</summary><p>{{t:app.help.browser.a}}</p></details>
+  <details><summary>{{t:app.help.what.q}}</summary><p>{{t:app.help.what.a}}</p></details>
+  <details><summary>{{t:app.help.risk.q}}</summary><p>{{t:app.help.risk.a}}</p></details>
+</section>
+
+<div class="cols">
+  <section class="card" aria-labelledby="info-title">
+    <h2 id="info-title">{{t:info.title}}</h2>
+    <dl class="facts" id="facts"></dl>
+  </section>
+  <section class="card" aria-labelledby="dash-title">
+    <h2 id="dash-title">{{t:dash.title}}</h2>
+    <p class="status-line">{{t:dash.status}}: <span id="status" class="pill">{{t:status.not_connected}}</span></p>
+    <div class="actions" id="actions"></div>
+    <div class="progress" id="progress" hidden>
+      <h3>{{t:progress.title}}</h3>
+      <ol id="progress-steps" class="progress-steps"></ol>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label"><span id="bar-fill"></span></div>
+      <p id="progress-label" class="small"></p>
+    </div>
+    <div class="note">
+      <h3>{{t:dash.upstream}}</h3>
+      <p>{{t:dash.upstream_text}}</p>
+    </div>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="log-title">
+  <details id="log-box">
+    <summary id="log-title">{{t:log.title}}</summary>
+    <p class="small">{{t:log.note}}</p>
+    <pre id="log" class="log" tabindex="0">{{t:log.empty}}</pre>
+  </details>
+</section>
+<script type="module" src="{{static}}app.js"></script>
+{{>foot}}

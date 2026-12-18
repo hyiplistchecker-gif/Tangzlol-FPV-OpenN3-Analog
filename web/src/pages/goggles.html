@@ -1,0 +1,34 @@
+{{>head}}
+<section class="card">
+  <h1>{{t:goggles.title}}</h1>
+  <p class="lead">{{t:goggles.lead}}</p>
+  <div class="controls">
+    <label>{{t:goggles.screen}}
+      <select id="screen">
+        <option value="main">{{t:goggles.scr.main}}</option>
+        <option value="picture">{{t:goggles.scr.picture}}</option>
+        <option value="advanced">{{t:goggles.scr.advanced}}</option>
+        <option value="loading">{{t:goggles.scr.loading}}</option>
+        <option value="nosignal">{{t:goggles.scr.nosignal}}</option>
+        <option value="search">{{t:goggles.scr.search}}</option>
+        <option value="leave">{{t:goggles.scr.leave}}</option>
+      </select>
+    </label>
+    <fieldset class="seg"><legend>{{t:goggles.lang}}</legend>
+      <label><input type="radio" name="glang" value="th" checked> {{t:goggles.lang_th}}</label>
+      <label><input type="radio" name="glang" value="en"> {{t:goggles.lang_en}}</label>
+    </fieldset>
+  </div>
+  <div class="screen-box">
+    <canvas id="goggles" width="1920" height="1080" role="img" aria-label="{{t:goggles.canvas_label}}"></canvas>
+    <p id="atlas-status" class="small">{{t:goggles.loading_atlas}}</p>
+  </div>
+  <p class="small">{{t:goggles.bg_note}}</p>
+</section>
+<section class="card">
+  <h2>{{t:goggles.fit_title}}</h2>
+  <p class="small">{{t:goggles.fit_lead}}</p>
+  <div class="table-wrap"><table class="fit" id="fit"><thead><tr><th>{{t:goggles.fit_en}}</th><th>{{t:goggles.fit_th}}</th><th>{{t:goggles.fit_room}}</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+<script type="module" src="{{static}}goggles-page.js"></script>
+{{>foot}}

@@ -1,0 +1,28 @@
+{{>head}}
+<section class="hero">
+  <p class="eyebrow">{{t:site.for}} · <span class="badge beta">{{t:site.beta}}</span></p>
+  <h1>{{t:home.title}}</h1>
+  <p class="lead">{{t:home.lead}}</p>
+  <p class="cta-row"><a class="btn primary" href="{{lbase}}app/">{{t:home.cta}}</a> <a class="btn" href="{{lbase}}guide/">{{t:home.cta_guide}}</a></p>
+  <p class="note warn" role="note">{{t:home.warn}}</p>
+</section>
+<div class="cols">
+  <section class="card">
+    <h2>{{t:home.now_title}}</h2>
+    <ul class="ticks"><li>{{t:home.now_1}}</li><li>{{t:home.now_2}}</li><li>{{t:home.now_3}}</li><li>{{t:home.now_4}}</li></ul>
+  </section>
+  <section class="card">
+    <h2>{{t:home.not_title}}</h2>
+    <ul class="crosses"><li>{{t:home.not_1}}</li><li>{{t:home.not_2}}</li><li>{{t:home.not_3}}</li></ul>
+  </section>
+</div>
+<section class="card credit-card" aria-labelledby="home-credit">
+  <h2 id="home-credit">{{t:credit.title}}</h2>
+  <p><strong>{{t:site.name}}</strong></p>
+  <p>{{t:credit.based}}</p>
+  <p>{{t:credit.thai}}</p>
+  <p>{{t:credit.refs}}</p>
+  <p class="disclaimer">{{t:credit.disclaimer}}</p>
+  <p class="small">{{t:credit.analog_origin}} <a href="{{lbase}}about/">{{t:nav.about}}</a></p>
+</section>
+{{>foot}}

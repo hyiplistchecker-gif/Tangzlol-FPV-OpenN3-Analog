@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{t:meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{t:site.description}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#c8141b">
+<title>{{title}} · {{t:site.name}}</title>
+<link rel="icon" href="{{static}}tangzlol-logo-48.png" type="image/png">
+<link rel="manifest" href="{{lbase}}manifest.webmanifest">
+<link rel="alternate" hreflang="th" href="{{url_th}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="stylesheet" href="{{static}}app.css">
+<script type="application/json" id="site-config">{{config}}</script>
+<script type="module" src="{{static}}site.js"></script>
+</head>
+<body data-page="{{page}}">
+<a class="skip" href="#main">{{t:nav.skip}}</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{lbase}}">
+      <img src="{{static}}tangzlol-logo-48.png" width="53" height="40" alt="Tangzlol_FPV">
+      <span class="brand-text"><span class="brand-name">{{t:site.name}}</span><span class="brand-for">{{t:site.for}}</span></span>
+      <span class="badge beta" title="{{t:site.beta_note}}">{{t:site.beta}}</span>
+    </a>
+    <a class="lang" href="{{other}}" hreflang="{{other_lang}}" lang="{{other_lang}}" aria-label="{{t:meta.other_lang_aria}}">{{t:meta.other_lang_label}}</a>
+  </div>
+  <nav class="wrap nav" aria-label="{{t:nav.label}}">
+    <a href="{{lbase}}" data-nav="home">{{t:nav.home}}</a>
+    <a href="{{lbase}}app/" data-nav="app">{{t:nav.app}}</a>
+    <a href="{{lbase}}guide/" data-nav="guide">{{t:nav.guide}}</a>
+    <a href="{{lbase}}goggles/" data-nav="goggles">{{t:nav.goggles}}</a>
+    <a href="{{lbase}}about/" data-nav="about">{{t:nav.about}}</a>
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">

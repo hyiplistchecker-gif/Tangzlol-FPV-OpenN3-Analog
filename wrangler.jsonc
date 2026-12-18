@@ -1,0 +1,18 @@
+// OpenN3 Mod Tangzlol_FPV: the site under a path of tangzlol-fpv.com (Cloudflare Workers, static assets only).
+// Build first, from a clean commit, at the repository root:   node tools/build.mjs
+// which lays the site out under the path in ./out/deploy, with _headers and _redirects at its root
+// (the same layout as TinkerGlass Mod Tangzlol_FPV: assets.base_path served 404 there).
+// Deploy with the wrangler of the Cloudflare account that holds tangzlol-fpv.com:   wrangler deploy --config wrangler.jsonc
+{
+  "name": "tangzlol-fpv-openn3",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "./out/deploy" },
+  // one origin only: the USB permission stays with tangzlol-fpv.com
+  "workers_dev": false,
+  "preview_urls": false,
+  // two routes, not one with "FPV*": that would also take longer names from the main site
+  "routes": [
+    { "pattern": "tangzlol-fpv.com/OpenN3TangzlolFPV", "zone_name": "tangzlol-fpv.com" },
+    { "pattern": "tangzlol-fpv.com/OpenN3TangzlolFPV/*", "zone_name": "tangzlol-fpv.com" }
+  ]
+}
