@@ -68,3 +68,10 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
   - residual r11 (ไม่บล็อก): EN `why.no_backend` ยังขึ้นต้น "This version…" ในแถวข้อมูล, `msg.multiple` บอก "ทุกอย่างถูกปิด" แต่ 2 ปุ่มยังกดได้,
     ถ้อยคำ th/en ต่างกันเล็กน้อย, key ที่ไม่ได้ใช้ยังอยู่ใน `#site-config`
   - ยังไม่ทดสอบ: WebUSB กับแว่นจริง (HARDWARE_UAT), การติดตั้งด้วยโปรแกรมต้นฉบับบนแว่นจริง
+- **2026-12-18 (รอบ 4) — `f387119` ขั้นตอนติดตั้งทีละขั้น + Zadig**: ผู้ทดสอบงง (ไม่เห็นขั้น Zadig/ที่ดาวน์โหลด, ไม่ชัดว่าต้อง Interface 4) → หน้าแอป 8 ขั้น (`c1f4d4e`)
+  → r12 CONDITIONAL (1 MAJOR: ภาพจำลอง Zadig วางผิด) → แก้ (`951ea20`) → r13 **PASS** → แก้ MINOR/NOTE ของ r13 (`f387119`)
+  - version id `00124acf-03ad-4bbe-944a-6aa631a6f910`, อัปโหลด 16 ไฟล์ (17 เดิมซ้ำ), รุ่น `0.1.0-dev-f387119d`
+  - curl: `/`, `app/`, `en/app/`, `guide/`, `en/guide/`, `about/`, `goggles/`, `static/f387119d/{app.js,app.css}` = 200 (app.js ขึ้น 404 ครั้งแรกระหว่างกระจายไฟล์ แล้ว 200);
+    หน้าแอปมี BULK Interface (Interface 4), ลิงก์ดาวน์โหลด v0.4.2, `step-8`; CSP self-only, `usb=(self)`; ร้านหลัก `/th` = 200
+  - เบราว์เซอร์ (หน้าแอปจริง): 8 การ์ดขั้นตอน, เมนูในภาพ Zadig ห้อยใต้ Options, ปุ่มมีแค่ 2 ปุ่ม, รุ่น `0.1.0-dev-f387119d`;
+    console มีแค่ CSP บล็อก beacon ของ Cloudflare Web Analytics ที่ zone ฉีดเข้ามา (เป็นแบบนี้มาก่อนแล้ว และตั้งใจให้บล็อก)

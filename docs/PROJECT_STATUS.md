@@ -9,8 +9,8 @@
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
 | M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |
-| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 **PASS** (`fd71925`) → ตัดขั้นตรวจ SHA-256 ตาม Owner → r7 **PASS** (`8c3290d`, 0 finding) → r8 PASS (`daf7def`) → r9 PASS (`b9f21e6`) → r10 CONDITIONAL (`5f805c7`, 2 MAJOR: ยังสื่อว่าติดตั้งได้) → r11 **PASS** (`aca4665`) |
-| Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-aca4665a` (เว็บช่วยแนะนำการติดตั้ง ไม่ใช่เว็บติดตั้ง; ไม่มีปุ่มเขียนแว่น), version `83f75705-…` (DEPLOY.md) |
+| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 **PASS** (`fd71925`) → ตัดขั้นตรวจ SHA-256 ตาม Owner → r7 **PASS** (`8c3290d`, 0 finding) → r8 PASS (`daf7def`) → r9 PASS (`b9f21e6`) → r10 CONDITIONAL (`5f805c7`, 2 MAJOR: ยังสื่อว่าติดตั้งได้) → r11 **PASS** (`aca4665`) → หน้าแอป 8 ขั้น + Zadig → r12 CONDITIONAL (`c1f4d4e`, 1 MAJOR ภาพ Zadig) → r13 **PASS** (`951ea20`) |
+| Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-f387119d` (ขั้นตอนติดตั้ง 8 ขั้น + Zadig Interface 4; เว็บช่วยแนะนำ ไม่ใช่เว็บติดตั้ง), version `00124acf-…` (DEPLOY.md) |
 
 ## ข้อจำกัดหลักที่ผู้ใช้ต้องรู้
 - เว็บอ่านได้เฉพาะชื่อ USB; รุ่นที่แสดงยังไม่ยืนยันกับแว่นจริง (N3 กับ Goggles 3 ใช้ USB ID เดียวกัน)
