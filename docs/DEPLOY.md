@@ -51,3 +51,10 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
   - **service worker: ยังไม่ได้ยืนยัน** — ลงทะเบียนไม่ได้ใน browser pane ("unknown error when fetching the script")
     แต่ของเว็บ GG3 ที่เคยยืนยันใน Chrome จริงก็ล้มแบบเดียวกันใน pane → น่าจะเป็นข้อจำกัดของ pane (INFERRED); ต้องเปิดใน Chrome จริง
   - ยังไม่ได้ทดสอบ WebUSB กับแว่นจริง (HARDWARE_UAT)
+- **2026-12-18 (รอบ 2) — `8c3290d` ตัดขั้นตรวจ SHA-256 ตาม Owner**: r5 PASS (`9dbb54d`, 3 MINOR ข้อความ) → แก้ (`fd71925`) → r6 PASS (1 MINOR)
+  → Owner สั่งตัดขั้นตรวจไฟล์ ZIP + แก้ r6 MINOR (`8c3290d`) → r7 **PASS** (0 BLOCKER/MAJOR/MINOR/NOTE) → build จาก tree สะอาด → `wrangler deploy`
+  - version id `27412708-d60e-46df-8b92-fda967d50e84`, อัปโหลด 15 ไฟล์ (18 เดิมซ้ำ), รุ่น `0.1.0-dev-8c3290da`
+  - curl: `app/`, `en/app/`, `guide/`, `en/guide/`, `sw.js`, `static/8c3290da/app.js` = 200; `static/8c3290da/handoff.js` = 404
+    และ `static/c67fa2f8/handoff.js` = 404 (ไม่เหลือรุ่นเก่า); หน้าแอปสดไม่มี `pkg-file`/`handoff.js`, มี `Settings &gt; Analog`;
+    CSP self-only, `Permissions-Policy: usb=(self), ...`, `nosniff`, `X-Frame-Options: DENY`; เว็บหลัก `/th` = 200
+  - ยังไม่ทดสอบ: WebUSB กับแว่นจริง (HARDWARE_UAT), การติดตั้งด้วยโปรแกรมต้นฉบับบนแว่นจริง

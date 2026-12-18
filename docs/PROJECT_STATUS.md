@@ -9,8 +9,8 @@
 | ต้นแบบภาษาไทยบนแว่น | ต้นแบบ PC เสร็จ (ไม่ได้ทดสอบบนแว่น) |
 | M2 WebUSB กับแว่นจริง | NOT TESTED — รอแว่นและ Owner |
 | M3/M4 ข้อมูลแว่นและงานเขียนลงแว่น | BLOCKED (FEASIBILITY F-3) — M4 hand-off แล้ว: ส่วน `#install-howto` พาไปติดตั้งด้วยโปรแกรมต้นฉบับ |
-| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 **PASS** (`fd71925`) → ตัดขั้นตรวจ SHA-256 ตาม Owner → r7 |
-| Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-c67fa2f8` (install hand-off), version `2e4259f5-…` (DEPLOY.md) |
+| Antigravity review | r1 PASS (`e703545`) → r2 **PASS** (`58cd880`) → r3 CONDITIONAL (`c59d6c8`, 1 MAJOR parser) → r4 **PASS** (`c67fa2f`) → r5 **PASS** (`9dbb54d`, 3 MINOR ข้อความ) → r6 **PASS** (`fd71925`) → ตัดขั้นตรวจ SHA-256 ตาม Owner → r7 **PASS** (`8c3290d`, 0 finding) |
+| Deploy production | ล่าสุด 2026-12-18 รุ่น `0.1.0-dev-8c3290da` (ตัดขั้นตรวจ SHA-256), version `27412708-…` (DEPLOY.md) |
 
 ## ข้อจำกัดหลักที่ผู้ใช้ต้องรู้
 - เว็บอ่านได้เฉพาะชื่อ USB; รุ่นที่แสดงยังไม่ยืนยันกับแว่นจริง (N3 กับ Goggles 3 ใช้ USB ID เดียวกัน)
