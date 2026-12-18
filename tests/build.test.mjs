@@ -125,6 +125,8 @@ test("app page hands install off to the original app (guide only, no file check,
     // and tells the user up front that installing adds Persistent Root and needs Firmware 01.00.0900
     assert.ok(!/navigator\.usb|requestDevice|run_in_dji_services|rce_cmd/i.test(h), `${rel}: no device code in the page`);
     assert.ok(h.includes("Persistent Root") && h.includes("01.00.1000"), `${rel}: discloses Persistent Root and the firmware limit`);
+    // the goggles menu the original installs is English; Thai on the goggles is not shipped yet
+    assert.ok(/ภาษาอังกฤษ|in <b>English<\/b>/.test(h), `${rel}: says the goggles menu stays English`);
   }
   const stat = path.join(prodDir, "OpenN3TangzlolFPV", "static");
   const dir = path.join(stat, fs.readdirSync(stat)[0]);
