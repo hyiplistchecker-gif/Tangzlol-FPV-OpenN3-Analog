@@ -138,3 +138,11 @@ test("app page hands install off to the original app (guide only, no file check,
   for (const js of fs.readdirSync(dir).filter((n) => n.endsWith(".js")))
     assert.doesNotMatch(fs.readFileSync(path.join(dir, js), "utf8"), /run_in_dji_services|rce_cmd|upgrade_test|vendor_push/, js);
 });
+
+test("home and app pages say the site is an install guide, not an installer", () => {
+  for (const rel of ["index.html", "en/index.html", "app/index.html", "en/app/index.html"]) {
+    const h = site(prodDir, rel);
+    const ok = rel.startsWith("en/") ? h.includes("it is not an installer.</b>") : h.includes("ไม่ใช่เว็บติดตั้ง</b>");
+    assert.ok(ok, `${rel}: guide-only notice`);
+  }
+});
