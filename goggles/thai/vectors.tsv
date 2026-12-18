@@ -1,0 +1,29 @@
+# Thai shaping vectors, shared by the C test (test_n3_thai.c) and the web tests (tests/thai-shape.test.mjs).
+# input<TAB>expected glyphs. A glyph is its code point in hex; a Thai positional form has a prefix:
+# H: high (tone above an upper vowel or nikhahit), L: left (beside the ascender of ป ฝ ฟ ฬ), HL: both,
+# D: drop (lower vowel under ฎ ฏ), N: no tail (ญ ฐ before a lower vowel). SARA AM is drawn as NIKHAHIT + SARA AA.
+ก	0E01
+กิ	0E01 0E34
+ปิ	0E1B L:0E34
+กิ่	0E01 0E34 H:0E48
+ก่	0E01 0E48
+ป่	0E1B L:0E48
+ปิ่น	0E1B L:0E34 HL:0E48 0E19
+ก่ำ	0E01 H:0E48 0E4D 0E32
+ทำ	0E17 0E4D 0E32
+ป้ำ	0E1B HL:0E49 L:0E4D 0E32
+ฎุ	0E0E D:0E38
+ฏู	0E0F D:0E39
+ญู	N:0E0D 0E39
+ฐุ	N:0E10 0E38
+ญ	0E0D
+A1 ช่อง	0041 0031 0020 0E0A 0E48 0E2D 0E07
+่	0E48
+ฬั้	0E2C L:0E31 HL:0E49
+สัญญาณ	0E2A 0E31 0E0D 0E0D 0E32 0E13
+ปู่	0E1B 0E39 L:0E48
+ฟื้น	0E1F L:0E37 HL:0E49 0E19
+เปิด	0E40 0E1B L:0E34 0E14
+‹ ›	2039 0020 203A
+น้ำ	0E19 H:0E49 0E4D 0E32
+กำลังโหลดเมนู	0E01 0E4D 0E32 0E25 0E31 0E07 0E42 0E2B 0E25 0E14 0E40 0E21 0E19 0E39

@@ -1,0 +1,70 @@
+# Thai for the N3 analog menu and HUD drawn by n3_analog_disp (OpenN3Display v0.4.2: n3_ui_draw.h, n3_analog_disp.c).
+# english<TAB>thai<TAB>where (used by the fit test: title, row, value, hint, line, warn, card, hud).
+# Rules: docs/THAI_LOCALIZATION.md. Key names (OK, Back, ‹ ›) and FPV terms (Analog, NTSC, PAL, MHz, dB, MP4, AVI, HUD) stay English.
+# %s and %u stay in the same order. No ครับ/ค่ะ.
+Analog	Analog	title
+Record	บันทึก	row
+Channel	ช่องสัญญาณ	row
+Find my channel	ค้นหาช่องสัญญาณ	row
+Picture	ตั้งค่าภาพ	row
+Recordings	การบันทึก	row
+Advanced	ตั้งค่าขั้นสูง	row
+Leave Analog	ออกจาก Analog	row
+Scan	สแกน	value
+Start	เริ่ม	value
+Stop %s	หยุด %s	value
+Shape	อัตราส่วนภาพ	row
+Colour	ความเข้มสี	row
+Black and white	ขาวดำ	row
+Video system	ระบบภาพ	row
+Status line	แถบสถานะ	row
+Format	รูปแบบไฟล์	row
+Decoder	ตัวถอดรหัส	row
+Auto level	ปรับแสงอัตโนมัติ	row
+Antenna	เสาอากาศ	row
+NTSC V-sign	NTSC V-sign	row
+Play clips	เล่นย้อนหลัง	row
+Radio width	แบนด์วิดท์	row
+On	เปิด	value
+Off	ปิด	value
+Auto	อัตโนมัติ	value
+Dual	ใช้สองเสา	value
+Hybrid	ไฮบริด	value
+Quality	คุณภาพ	value
+MP4 clean	MP4 ไม่มี HUD	value
+select	เลือก	hint
+close	ปิด	hint
+change	เปลี่ยน	hint
+menu	เมนู	hint
+pick	เลือก	hint
+play	เล่น	hint
+switch to it	ไปช่องนี้	hint
+keep %s	คง %s	hint
+search	ค้นหา	hint
+no	ไม่	hint
+leave	ออก	hint
+Now on %s	ตอนนี้ %s	title
+Loading menu	กำลังโหลดเมนู	card
+Your video keeps running	ภาพยังแสดงตามปกติ	card
+Find my channel?	ค้นหาช่องสัญญาณ?	title
+Leave Analog?	ออกจาก Analog?	title
+The joystick is not available.	จอยสติ๊กยังใช้ไม่ได้	line
+Change channels in the PC app.	เปลี่ยนช่องในแอปบน PC	line
+The picture goes away while	ภาพจะหายไประหว่าง	line
+the goggles search.	ที่แว่นค้นหา	line
+The picture goes away and the	ภาพจะหายไป และ	line
+normal DJI screen returns.	กลับสู่หน้าจอ DJI ปกติ	line
+No signal on %s	ไม่พบสัญญาณที่ %s	card
+Is your drone on, and set to	โดรนเปิดอยู่ และตั้งไว้ที่	card
+Is your drone on?	โดรนเปิดอยู่หรือไม่?	card
+menu or scan	เมนูหรือสแกน	card
+Goggles	แว่น	hud
+Finding your channel	กำลังค้นหาช่องสัญญาณ	card
+Checking %u MHz	กำลังตรวจ %u MHz	card
+Trying %s, %u MHz	กำลังลอง %s, %u MHz	warn
+No signal	ไม่พบสัญญาณ	warn
+Weak signal	สัญญาณอ่อน	warn
+Starting receiver	กำลังเริ่มระบบรับภาพ	card
+Recording	กำลังบันทึก	hud
+No SD Card	ไม่พบการ์ด SD	warn
+Storage Full	พื้นที่จัดเก็บเต็ม	warn
