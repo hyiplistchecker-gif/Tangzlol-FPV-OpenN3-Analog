@@ -121,8 +121,10 @@ test("app page hands install off to the original app with a local SHA-256 check"
     assert.ok(h.includes('id="pkg-file"') && h.includes('id="pkg-expected"'), `${rel}: verifier inputs`);
     assert.ok(h.includes("https://github.com/nitinbngowda/OpenN3Display/releases"), `${rel}: releases link`);
     assert.ok(/<script[^>]+handoff\.js"><\/script>/.test(h), `${rel}: loads handoff.js`);
-    // no write path: the web never claims to install, only the original app does
-    assert.ok(!/navigator\.usb|requestDevice|run_in_dji_services|persistent/i.test(h), `${rel}: no device write`);
+    // no write path in the page's code; the copy names the original app as the one that installs,
+    // and tells the user up front that installing adds Persistent Root and needs Firmware 01.00.0900
+    assert.ok(!/navigator\.usb|requestDevice|run_in_dji_services|rce_cmd/i.test(h), `${rel}: no device code in the page`);
+    assert.ok(h.includes("Persistent Root") && h.includes("01.00.1000"), `${rel}: discloses Persistent Root and the firmware limit`);
   }
   // the verifier computes locally and uploads nothing
   const stat = path.join(prodDir, "OpenN3TangzlolFPV", "static");

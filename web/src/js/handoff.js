@@ -16,14 +16,18 @@ const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padSta
 //   {state:"invalid"}     has non-hex characters or the wrong length: reject, never silently repair
 //   {state:"ok", hash}    exactly 64 hex characters (lowercased)
 export function parseHash(raw) {
-  let s = String(raw ?? "").trim();
-  if (!s) return { state: "empty" };
-  s = s.replace(/^sha-?256\s*[:=]?\s*/i, ""); // strip an optional label, not the digits of one
-  const sums = s.match(/^([0-9a-f]{64})(?=$|\s)/i); // a SHA256SUMS line: digest then whitespace + filename
-  if (sums && /\s/.test(s)) return { state: "ok", hash: sums[1].toLowerCase() };
+  const typed = String(raw ?? "").trim();
+  if (!typed) return { state: "empty" };
+  if (/[\r\n]/.test(typed)) return { state: "invalid" }; // one digest only: never pick a line out of several
+  if (/^s(?:h(?:a(?:-?(?:2(?:5(?:6)?)?)?)?)?)?$/i.test(typed)) return { state: "incomplete" }; // still typing "sha256"
+  const s = typed.replace(/^sha-?256\s*[:=]?\s*/i, ""); // strip an optional label, not the digits of one
+  if (!s) return { state: "incomplete" }; // the label alone, digest not pasted yet
+  const sums = s.match(/^([0-9a-f]{64})\s+\*?(\S.*)$/i); // a SHA256SUMS line: digest, whitespace, filename
+  if (sums) return /[^0-9a-f\s]/i.test(sums[2]) ? { state: "ok", hash: sums[1].toLowerCase() } : { state: "invalid" }; // a hex-only "filename" is more digits
   const clean = s.replace(/[\s:-]/g, ""); // allow only spaces/colons/hyphens as separators inside the digest
+  if (!clean) return { state: "invalid" }; // separators only
   if (/^[0-9a-f]{64}$/i.test(clean)) return { state: "ok", hash: clean.toLowerCase() };
-  if (/^[0-9a-f]*$/i.test(clean) && clean.length < 64) return { state: "incomplete" };
+  if (/^[0-9a-f]+$/i.test(clean) && clean.length < 64) return { state: "incomplete" };
   return { state: "invalid" };
 }
 
@@ -57,11 +61,13 @@ function setup() {
     match.hidden = true;
     current = "";
     const f = file.files && file.files[0];
-    if (!f) { out.hidden = true; return; }
+    if (!f) { out.hidden = true; compare(); return; } // keep a bad-format warning visible without a file
     out.hidden = false;
     out.textContent = t("install.verify.working");
     try {
-      const digest = await crypto.subtle.digest("SHA-256", await f.arrayBuffer());
+      const buf = await f.arrayBuffer();
+      if (id !== job) return; // a newer file was picked: skip hashing this one
+      const digest = await crypto.subtle.digest("SHA-256", buf);
       if (id !== job) return; // a newer file was picked while this one was hashing
       current = toHex(digest);
       out.textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB\nSHA-256: ${current}`;
@@ -69,6 +75,7 @@ function setup() {
     } catch {
       if (id !== job) return;
       out.textContent = t("install.verify.error");
+      compare();
     }
   });
   expected.addEventListener("input", compare);

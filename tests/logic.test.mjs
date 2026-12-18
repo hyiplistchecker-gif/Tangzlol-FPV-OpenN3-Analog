@@ -243,3 +243,17 @@ test("parseHash rejects non-hex, wrong length, and never auto-fixes a corrupted 
   assert.equal(parseHash("").state, "empty");
   assert.equal(parseHash("   ").state, "empty");
 });
+test("parseHash takes GitHub's own digest format (v0.4.2 Releases)", () => {
+  const gh = "964ef7521ff83216d880e38389e7ba78a7e367f2692ae9c2dea5ab83ea9312f5";
+  assert.deepEqual(parseHash("sha256:" + gh), { state: "ok", hash: gh });
+});
+test("parseHash rejects several lines and hex-only remainders instead of picking the first digest", () => {
+  assert.equal(parseHash(H + " " + H).state, "invalid"); // a SHA-512 split in two, or two digests
+  assert.equal(parseHash(H + "\n" + H).state, "invalid");
+  assert.equal(parseHash(H + "  a.zip\n" + H + "  b.zip").state, "invalid"); // a whole SHA256SUMS file
+  assert.equal(parseHash(H + " a").state, "invalid"); // 65 hex with a space
+});
+test("parseHash: separators alone are invalid, a half-typed label waits", () => {
+  for (const s of ["---", ":::", " - : "]) assert.equal(parseHash(s).state, "invalid", JSON.stringify(s));
+  for (const s of ["s", "sh", "sha", "sha-", "sha2", "SHA-25", "sha256", "sha256:", "SHA-256: "]) assert.equal(parseHash(s).state, "incomplete", s);
+});
