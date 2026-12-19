@@ -26,6 +26,12 @@ Worker `tangzlol-fpv-openn3` แยกจากเว็บหลัก (`tangzl
    - `/OpenN3TangzlolFPV_x` (path อื่น) ไม่ใช่ของ Worker นี้; เว็บหลัก `/th` = 200; เว็บ GG3 `/TinkerGlassModTangzlolFPV/` = 200
 
 ## บันทึกการ deploy
+- 2026-12-19 (M5 ขั้น A+B): Owner สั่ง "เริ่มวางแผน M5 เลย ทำเลย" → `93339ad` (patch ตัววาดเมนูของต้นฉบับ + build aarch64, ไม่ขึ้นเว็บ;
+  ส่วนเว็บมีเฉพาะกฎขนาดแถบเตือนใน goggles-screens.js) → Antigravity r15 **CONDITIONAL PASS** (0 BLOCKER/MAJOR, 4 MINOR) → แก้ MINOR `eff604c`
+  → build จาก `eff604c` (tree สะอาด) → `wrangler deploy`
+  - version id `96b96dae-1fdb-4e72-8faf-2831dcd7fb7a`, อัปโหลด 16/33 ไฟล์ (17 เดิมซ้ำ), รุ่น `0.1.0-dev-eff604c1`
+  - curl: /, /goggles/, /en/goggles/, /app/, /about/ = 200; `static/eff604c1/goggles-screens.js` = 200 และมี WARN_BASE; ร้านหลัก /th = 200
+  - binary แว่น (`out/m5/arm64`) ไม่ได้ขึ้นเว็บและไม่ได้แจก (NOT RUN บนแว่น)
 - 2026-12-19 (Thai menu PC build): Owner สั่งทำต้นแบบเมนูไทยต่อเป็น PC build ของไฟล์ mod เราเอง ใช้เว็บเป็น reference ให้เครดิตต้นฉบับ →
   feature `35777bd` (n3_menu_pc.c + dump-screens + png.mjs + build-goggles-pc + เว็บส่วน "ไฟล์ mod และการ render บน PC") → Antigravity
   review (goggles_pc_review) **PASS** (0 BLOCKER/MAJOR) → เก็บ MINOR ที่คุ้มค่า `5554f68` (กันอินพุต dump/PNG, เครดิต OFL/Apache, nosignal
