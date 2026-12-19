@@ -20,6 +20,16 @@ const up = upstreamDir();
 const haveUpstream = spawnSync("git", ["-C", up, "rev-parse", "HEAD"], { encoding: "utf8" }).stdout?.trim() === UPSTREAM_COMMIT;
 const cc = findCc();
 
+test("gen-menu-th refuses a table n3_ui_tr could misread (placeholders, length)", () => {
+  assert.throws(() => menuThHeader("Stop %s\tหยุด\tvalue\n"), /placeholders/);
+  assert.throws(() => menuThHeader("Stop\tหยุด %s\tvalue\n"), /placeholders/);
+  assert.throws(() => menuThHeader("Trying %s, %u MHz\tลอง %u %s\twarn\n"), /placeholders/);
+  assert.throws(() => menuThHeader("A %s %s %s\tก %s %s %s\twarn\n"), /placeholders/);
+  assert.throws(() => menuThHeader(`Long\t${"ก".repeat(32)}\twarn\n`), /95-byte/);
+  assert.throws(() => menuThHeader("Record\tบันทึก\trow\nRecord\tอัด\trow\n"), /twice/);
+  assert.match(menuThHeader("Stop %s\tหยุด %s\tvalue\n"), /"Stop %s", "หยุด %s", "value"/);
+});
+
 test("menu table: the warning lines are upstream's own texts", { skip: haveUpstream ? false : "NOT RUN: no OpenN3Display v0.4.2 clone (OPENN3_UPSTREAM)" }, () => {
   const src = ["n3_analog_disp.c", "n3_dvr.h", "n3_ui_draw.h"].map((f) => fs.readFileSync(path.join(up, "device", "analog-sdr", f), "utf8")).join("\n");
   for (const [en, { where }] of parseMenuTable(read("goggles/thai/menu_th.tsv")))

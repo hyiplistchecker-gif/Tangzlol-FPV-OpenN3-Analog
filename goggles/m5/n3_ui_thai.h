@@ -21,47 +21,55 @@
 #define N3_UI_TH_UP1 56
 #define N3_UI_TH_UP2 72
 
-/* s matched against template t ("Checking %u MHz"): 1 and the parts that %s (a run up to the template's next
- * character, or to the end) and %u (digits) stood for. At most two. */
+/* Bytes a text may take where it is drawn: upstream's ui_item.s (95 and the NUL). Every buffer a translation goes
+ * through has this size, so a text is measured, fitted and drawn as the same Thai or the same English. */
+#define N3_UI_TEXT_CAP 96
+_Static_assert(sizeof(((ui_item *)0)->s) == N3_UI_TEXT_CAP, "ui_item.s changed upstream");
+
+/* s matched against template t ("Checking %u MHz"): how many parts %s (a run up to the template's next character,
+ * or to the end) and %u (digits) stood for, with them in arg and len; -1: no match. At most two. */
 static inline int n3_ui_match(const char *t, const char *s, const char *arg[2], size_t len[2])
 {
     int n = 0;
     while (*t) {
         if (t[0] == '%' && (t[1] == 's' || t[1] == 'u')) {
             const char *start = s;
-            if (n == 2) return 0;
+            if (n == 2) return -1;
             if (t[1] == 'u') while (*s >= '0' && *s <= '9') s++;
             else if (!t[2]) s += strlen(s);
             else while (*s && *s != t[2]) s++;
-            if (s == start) return 0;
+            if (s == start) return -1;
             arg[n] = start;
             len[n++] = (size_t)(s - start);
             t += 2;
             continue;
         }
-        if (*t++ != *s++) return 0;
+        if (*t++ != *s++) return -1;
     }
-    return !*s;
+    return *s ? -1 : n;
 }
 
 /* The Thai of s written to out (cap bytes with its NUL), or s itself when the table has none or the Thai does not
- * fit. Returns out. */
+ * fit. Returns out. out must not overlap s. A placeholder of the Thai with no part of s to take is left out
+ * (tools/gen-menu-th.mjs refuses such a table). */
 static inline const char *n3_ui_tr(const char *s, char *out, size_t cap)
 {
     if (!cap) return out;
     for (size_t i = 0; i < N3_MENU_TH_COUNT; i++) {
         const char *arg[2];
         size_t len[2], n = 0;
-        int k = 0, ok = 1;
+        int k = 0, ok = 1, parts = 0;
         if (!strchr(n3_menu_th[i].en, '%')) {
             if (strcmp(n3_menu_th[i].en, s)) continue;
-        } else if (!n3_ui_match(n3_menu_th[i].en, s, arg, len)) {
+        } else if ((parts = n3_ui_match(n3_menu_th[i].en, s, arg, len)) < 0) {
             continue;
         }
         for (const char *t = n3_menu_th[i].th; *t && ok; t++) {
-            if (t[0] == '%' && (t[1] == 's' || t[1] == 'u') && k < 2) {
-                if (n + len[k] >= cap) ok = 0;
-                else memcpy(out + n, arg[k], len[k]), n += len[k];
+            if (t[0] == '%' && (t[1] == 's' || t[1] == 'u')) {
+                if (k < parts) {
+                    if (n + len[k] >= cap) ok = 0;
+                    else memcpy(out + n, arg[k], len[k]), n += len[k];
+                }
                 k++, t++;
             } else if (n + 1 >= cap) {
                 ok = 0;
@@ -86,14 +94,14 @@ static inline const char *n3_ui_tr(const char *s, char *out, size_t cap)
 /* Width in display pixels of what a text is drawn as. */
 static inline int n3_ui_px(int size, const char *s)
 {
-    char t[128];
+    char t[N3_UI_TEXT_CAP];
     return n3_th_width(size, n3_ui_tr(s, t, sizeof t));
 }
 
 /* Upstream's ui_fit: the Thai of s, shortened with "..." to at most max units, never inside a letter and its marks. */
 static inline void n3_ui_fit(char *out, size_t cap, int size, const char *s, int max)
 {
-    char t[128];
+    char t[N3_UI_TEXT_CAP];
     n3_th_fit(size, n3_ui_tr(s, t, sizeof t), max * UI_SCALE, out, cap);
 }
 
@@ -102,7 +110,7 @@ static inline void n3_ui_fit(char *out, size_t cap, int size, const char *s, int
  * warning takes UI_SMALL, as one that is too wide does. Same rule as the web preview (goggles-screens.js). */
 static inline int n3_ui_ink_fits(int size, const char *s, int up, int down)
 {
-    char t[128];
+    char t[N3_UI_TEXT_CAP];
     const char *p = n3_ui_tr(s, t, sizeof t);
     n3_th_state st = { 0 };
     for (uint32_t id; (id = n3_th_next(&p, &st));) {

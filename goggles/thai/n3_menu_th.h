@@ -79,7 +79,7 @@ static const struct { const char *en, *th, *where; } n3_menu_th[] = {
     { "Clip can't be opened", "เปิดคลิปไม่ได้", "warn" },
     { "MP4 failed, recording AVI", "MP4 ล้มเหลว บันทึกเป็น AVI", "warn" },
     { "Recording stalled, restarting", "การบันทึกค้าง กำลังเริ่มใหม่", "warn" },
-    { "Restart the goggles to record", "เปิดแว่นใหม่เพื่อบันทึก", "warn" },
+    { "Restart the goggles to record", "ปิดเปิดแว่นใหม่เพื่อบันทึก", "warn" },
 };
 #define N3_MENU_TH_COUNT (sizeof n3_menu_th / sizeof n3_menu_th[0])
 #endif

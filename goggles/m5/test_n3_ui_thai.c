@@ -5,7 +5,8 @@
  *   - the lookup of English texts, with %s and %u;
  *   - every page, the HUD, the cards, the search and the banners drawn in Thai, nothing shortened;
  *   - every letter and mark inside an area (outside one, the goggles would not draw it);
- *   - the pixels of each text where n3_th_draw (the PC build and, through tests/cross-c, the web) puts them.
+ *   - each text drawn alone: its luma, grey levels included, is n3_th_draw's coverage (the PC build and, through
+ *     tests/cross-c, the web) blended as upstream blends, and its colour pairs are inked exactly where that coverage is.
  * Built and run by tools/build-goggles-m5.mjs in a staged copy of upstream's device/analog-sdr. Not the goggles. */
 #ifndef N3_UI_THAI
 #error build with -DN3_UI_THAI
@@ -103,11 +104,12 @@ static unsigned thai_checked(const ui_view *v, overlay_rect r[3])
     return n;
 }
 
-/* Each text alone, white on black: where n3_th_draw puts ink, and only there, the goggles' Y is lit. */
+/* Each text alone, white on black. Luma: n3_th_draw's coverage v (17 * ink) blended as upstream does, so where
+ * glyphs do not overlap Y = v == 255 ? white : mix(0, white, v). Colour: a pair is inked iff its 2x2 has coverage. */
 static uint8_t cover[1080][1920];
 static void same_pixels(void)
 {
-    static const uint8_t white = 235; /* overlay_px_of(0xFFFFFFFF).y */
+    const overlay_px white = overlay_px_of(0xFFFFFFFFu);
     const unsigned count = list.count;
     static ui_item items[UI_ITEMS];
     memcpy(items, list.item, sizeof items);
@@ -116,21 +118,48 @@ static void same_pixels(void)
         ui_list one = { .areas = 1, .count = 1 };
         one.area[0] = (overlay_rect){ 0, 360, 0, 640 };
         one.item[0] = items[i];
-        one.item[0].color = overlay_px_of(0xFFFFFFFFu);
-        memset(&screen, 0, sizeof screen);
-        for (int y = 0; y < 1080; y++) ui_compose(screen.y[y], y, 0, &one);
-        memset(cover, 0, sizeof cover);
+        one.item[0].color = white;
+        const int y0 = one.item[0].y - 2 < 0 ? 0 : (one.item[0].y - 2) & ~1;
+        int y1 = (one.item[0].y + one.item[0].h + 3) & ~1;   /* even: a colour row covers rows y, y + 1 < y1 */
+        if (y1 > 1080) y1 = 1080;
+        for (int y = y0; y < y1; y++) {
+            memset(screen.y[y], 0, sizeof screen.y[y]);
+            memset(cover[y], 0, sizeof cover[y]);
+            if (!(y & 1)) memset(screen.uv[y / 2], 0, sizeof screen.uv[y / 2]);
+        }
+        for (int y = y0; y < y1; y++) {
+            ui_compose(screen.y[y], y, 0, &one);
+            if (!(y & 1)) ui_compose(screen.uv[y / 2], y, 1, &one);
+        }
         n3_th_draw(&cover[0][0], 1920, 1080, one.item[0].size, one.item[0].x, one.item[0].y + ui_up[one.item[0].size],
                    one.item[0].s);
-        int differ = 0, lit = 0;
-        for (int y = 0; y < 1080; y++)
+        int luma = 0, colour = 0, lit = 0;
+        for (int y = y0; y < y1; y++)
             for (int x = 0; x < 1920; x++) {
-                lit += cover[y][x] != 0;
-                differ += (cover[y][x] != 0) != (screen.y[y][x] != 0) || (cover[y][x] == 255 && screen.y[y][x] != white);
+                const int v = cover[y][x];
+                lit += v != 0;
+                luma += screen.y[y][x] != (v == 255 ? white.y : n3_ui_mix(0, white.y, v));
+                if (!(y & 1) && !(x & 1)) {
+                    const int inked = cover[y][x] || cover[y][x + 1] || cover[y + 1][x] || cover[y + 1][x + 1];
+                    colour += inked != (screen.uv[y / 2][x] != 0 && screen.uv[y / 2][x + 1] != 0) ||
+                              (!inked && (screen.uv[y / 2][x] || screen.uv[y / 2][x + 1]));
+                }
             }
         checks++;
-        if (differ || !lit) { failures++; printf("pixels differ from n3_th_draw (%d): %s\n", differ, items[i].s); }
+        if (luma || colour || !lit) { failures++; printf("pixels differ from n3_th_draw (luma %d, colour %d): %s\n", luma, colour, items[i].s); }
     }
+}
+
+/* the parts a template of the table is shown with in these tests */
+static const char *sample(const char *en, char out[96])
+{
+    size_t n = 0;
+    int k = 0;
+    for (const char *t = en; *t && n < 80; t++)
+        if (t[0] == '%' && (t[1] == 's' || t[1] == 'u')) n += (size_t)snprintf(out + n, 96 - n, "%s", t[1] == 'u' ? "5806" : k ? "H3" : "R5"), k++, t++;
+        else out[n++] = *t;
+    out[n] = 0;
+    return out;
 }
 
 static void thai_pages(void)
@@ -147,8 +176,8 @@ static void thai_pages(void)
             CHECK(thai_checked(&v, r) == 2);
             CHECK(r[0].left == 20 && r[0].right <= 310 && r[0].first >= 34 && r[0].end <= 322);
             CHECK(!drew_part("..."));                                         /* nothing shortened in Thai either */
+            same_pixels();
         }
-        same_pixels();
     }
     ui_view v = view(MP_MAIN);
     thai_checked(&v, r);
@@ -183,17 +212,27 @@ static void thai_hud_and_cards(void)
     g_hud.warn = WARN_NOTICE;
     v.notice = "Trying R5, 5806 MHz";
     CHECK(thai_checked(&v, r) == 2 && drew_part("R5") && !drew_part("Trying"));
+    same_pixels();
+    v.channel = "H3";
+    g_hud.warn = WARN_NONE;
+    g_hud.card = 1;
+    thai_checked(&v, r);
+    CHECK(drew_th("No signal on H3") && !drew_part("No signal"));
+    same_pixels();
+    v = view(MP_CLOSED);
     /* every warning line of the table as a notice, alone and next to the open menu */
     for (size_t i = 0; i < N3_MENU_TH_COUNT; i++) {
-        if (strcmp(n3_menu_th[i].where, "warn") || strchr(n3_menu_th[i].en, '%')) continue;
+        if (strcmp(n3_menu_th[i].where, "warn")) continue;
+        char notice[96];
         static const menu_page_t pages[] = { MP_CLOSED, MP_MAIN, MP_CHANNEL };
         for (int p = 0; p < 3; p++) {
             v = view(pages[p]);
             g_hud.warn = WARN_NOTICE;
-            v.notice = n3_menu_th[i].en;
+            v.notice = sample(n3_menu_th[i].en, notice);
             thai_checked(&v, r);
-            CHECK(drew_th(n3_menu_th[i].en));
+            CHECK(drew_th(notice));
             if (pages[p] == MP_CLOSED) CHECK(!drew_part("..."));
+            same_pixels();
         }
     }
 
@@ -214,19 +253,24 @@ static void thai_hud_and_cards(void)
     same_pixels();
 }
 
-/* every warning line of the table as the banner of n3_analog_disp, with another one above it */
+/* every warning line of the table as the banner of n3_analog_disp, with two more above it (n3_analog_disp stacks
+ * up to UI_AREAS) */
 static void thai_banners(void)
 {
-    const char *last = "Starting the receiver";
+    char a[96], b[96] = "Starting the receiver", c[96] = "Starting the picture";
     for (size_t i = 0; i < N3_MENU_TH_COUNT; i++) {
-        if (strcmp(n3_menu_th[i].where, "warn") || strchr(n3_menu_th[i].en, '%')) continue;
+        if (strcmp(n3_menu_th[i].where, "warn")) continue;
+        sample(n3_menu_th[i].en, a);
         n_texts = 0;
-        ui_banner(&list, n3_menu_th[i].en);
-        ui_banner_above(&list, last, UI_PICK);
-        CHECK(list.areas == 2 && drew_th(n3_menu_th[i].en) && drew_th(last) && !drew_part("..."));
+        ui_banner(&list, a);
+        ui_banner_above(&list, b, UI_PICK);
+        ui_banner_above(&list, c, UI_FG);
+        CHECK(list.areas == 3 && drew_th(a) && drew_th(b) && drew_th(c) && !drew_part("..."));
+        for (unsigned k = 1; k < list.areas; k++) CHECK(list.area[k].first >= list.area[k - 1].end);
         ink_inside();
         same_pixels();
-        last = n3_menu_th[i].en;
+        memcpy(c, b, sizeof c);
+        memcpy(b, a, sizeof b);
     }
 }
 
@@ -236,6 +280,8 @@ int main(void)
     thai_pages();
     thai_hud_and_cards();
     thai_banners();
+    draw_sharp();      /* upstream's checks, now on Thai: grey edges, round corners, dark text on the yellow row */
+    draw_rows_alone(); /* rows composed in any order give the same picture */
     printf("thai: %d checks, %d failed\n", checks, failures);
     return !checks || failures;
 }

@@ -76,4 +76,4 @@ No SD card, not recording	ไม่มีการ์ด SD ไม่ได้�
 Clip can't be opened	เปิดคลิปไม่ได้	warn
 MP4 failed, recording AVI	MP4 ล้มเหลว บันทึกเป็น AVI	warn
 Recording stalled, restarting	การบันทึกค้าง กำลังเริ่มใหม่	warn
-Restart the goggles to record	เปิดแว่นใหม่เพื่อบันทึก	warn
+Restart the goggles to record	ปิดเปิดแว่นใหม่เพื่อบันทึก	warn

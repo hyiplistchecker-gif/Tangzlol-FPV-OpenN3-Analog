@@ -23,6 +23,11 @@ export function menuThHeader(tsv = fs.readFileSync(TSV, "utf8")) {
     const [en, th, where = ""] = line.split("\t");
     if (!en || !th) throw new Error(`menu_th.tsv: line without English and Thai: ${JSON.stringify(line)}`);
     if (seen.has(en)) throw new Error(`menu_th.tsv: ${en} twice`);
+    // n3_ui_tr fills the Thai's %s/%u from the English, in order, two at most
+    const holes = (s) => (s.match(/%./g) ?? []).join("");
+    if (holes(en) !== holes(th) || !/^(%[su]){0,2}$/.test(holes(en)))
+      throw new Error(`menu_th.tsv: ${en}: placeholders ${holes(en)} vs ${holes(th)} (only %s and %u, at most two, same order)`);
+    if (Buffer.byteLength(th) > 95) throw new Error(`menu_th.tsv: ${th} is longer than upstream's 95-byte text`);
     seen.add(en);
     rows.push(`    { ${cstr(en)}, ${cstr(th)}, ${cstr(where)} },`);
   }
